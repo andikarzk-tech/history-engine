@@ -38,7 +38,7 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: ./run.sh
+        run: bash run.sh
       - name: Keep video 7 days
         if: always()
         uses: actions/upload-artifact@v4
