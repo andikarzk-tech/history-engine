@@ -2,7 +2,25 @@
 import json, os, sys, time, urllib.request
 
 out = sys.argv[1] if len(sys.argv) > 1 else "out"
-KEY = os.environ["GEMINI_API_KEY"]; MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+KEY = os.environ["GEMINI_API_KEY"]
+
+def pick_model():
+    """Use GEMINI_MODEL if set; otherwise auto-pick the newest stable Flash model this key can use."""
+    want = os.environ.get("GEMINI_MODEL", "").strip()
+    r = json.load(urllib.request.urlopen(f"https://generativelanguage.googleapis.com/v1beta/models?key={KEY}&pageSize=1000", timeout=60))
+    names = [m["name"].split("/", 1)[1] for m in r.get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
+    if want and want in names: return want
+    bad = ("preview", "exp", "image", "tts", "live", "audio", "embedding", "thinking", "learnlm", "gemma")
+    def ver(n):
+        import re
+        m = re.search(r"gemini-(\d+(?:\.\d+)?)", n); return float(m.group(1)) if m else 0
+    flash = [n for n in names if "flash" in n and not any(b in n for b in bad)]
+    flash.sort(key=lambda n: (ver(n), "lite" not in n, n.endswith("latest")), reverse=True)
+    pool = flash or [n for n in names if n.startswith("gemini")]
+    if not pool: raise SystemExit("no usable Gemini model for this key")
+    return pool[0]
+
+MODEL = pick_model(); print("Gemini model:", MODEL)
 used_path = "data/topics_used.json"
 used = json.load(open(used_path)) if os.path.exists(used_path) else []
 
