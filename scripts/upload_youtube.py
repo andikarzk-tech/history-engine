@@ -1,12 +1,17 @@
 """Upload out/final.mp4 as a YouTube Short to the channel the refresh token belongs to (How They Lived)."""
-import json, os, sys, urllib.parse, urllib.request
+import json, os, sys, urllib.error, urllib.parse, urllib.request
 
 out = sys.argv[1] if len(sys.argv) > 1 else "out"
 ep = json.load(open(os.path.join(out, "episode.json")))
-tok = json.load(urllib.request.urlopen(urllib.request.Request(
-    "https://oauth2.googleapis.com/token",
-    urllib.parse.urlencode({"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
-                            "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode())))["access_token"]
+cid, csec, rtok = (os.environ[k].strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"))
+print(f"client_id ends with ...{cid[-28:]} | secret length {len(csec)} | refresh token length {len(rtok)}")
+try:
+    tok = json.load(urllib.request.urlopen(urllib.request.Request(
+        "https://oauth2.googleapis.com/token",
+        urllib.parse.urlencode({"client_id": cid, "client_secret": csec, "refresh_token": rtok,
+                                "grant_type": "refresh_token"}).encode())))["access_token"]
+except urllib.error.HTTPError as e:
+    raise SystemExit(f"Google token error {e.code}: {e.read().decode()}")
 tags = [h.lstrip("#") for h in ep.get("hashtags", [])]
 title = (ep["title"].strip() + " #shorts")[:100]
 desc = (f"{ep['caption']}\n\nThe fact: {ep['fact_summary']}\nLearn more: {ep.get('source_hint', '')}\n\n"
