@@ -1,10 +1,10 @@
 name: Long Form Weekly (How They Lived)
 
 # Satu video panjang 16:9 (7-9 menit) per channel per minggu, satu tema per channel (lihat longform/profiles.py).
-# Dibuat Jumat sore, tayang publik terjadwal Minggu 08:00 WIB (Sabtu malam di Amerika).
+# Dibuat Sabtu sore, tayang publik terjadwal Minggu 08:00 WIB (Sabtu malam di Amerika).
 on:
   schedule:
-    - cron: '13 9 * * 5'   # Jumat 16:13 WIB
+    - cron: '13 9 * * 6'   # Sabtu 16:13 WIB (hari sendiri supaya kuota gambar Cloudflare cukup)
   workflow_dispatch:
     inputs:
       channel:

@@ -6,7 +6,7 @@ NO_TEXT = 'wide 16:9 landscape composition, no text, no letters, no words, no lo
 PROFILES = {
     'htl': dict(
         key='htl', name='How They Lived', channel_check='@howtheylived1800s',
-        minutes='7-9', min_words=1000, max_words=1450, speed=1.0, fact_check=True,
+        minutes='7-9', min_words=900, max_words=1200, speed=1.05, fact_check=True,
         about='Everyday life in the past: the strange jobs, routines and tricks ordinary people used before modern technology.',
         theme='FORGOTTEN JOBS & DAILY LIFE BEFORE MODERN TECHNOLOGY: one everyday need per video (waking up, light at night, keeping food cold, '
               'clean water, sending messages, keeping warm...) and the jobs, tools and habits people used for it in the past, '
