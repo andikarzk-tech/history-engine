@@ -1,339 +1,449 @@
 {
- "title": "How People Kept Food Cold Before Refrigerators",
- "thumb_text": "ICE IN SUMMER",
- "thumb_prompt": "An 1800s ice harvester pulling a massive, crystal-clear block of ice out of a frozen lake at night under lantern light",
- "description": "Before electric refrigerators, keeping milk fresh during a hot summer was a matter of life and death. Discover the dangerous, multi-million dollar industry of winter ice harvesting, underground ice houses, and the everyday jobs that vanished overnight when modern cooling was born.",
+ "title": "How People Woke Up Before Alarm Clocks",
+ "thumb_text": "HUMAN ALARM CLOCKS",
+ "thumb_prompt": "A shadowy Victorian man holding a long bamboo pole tapping high on a foggy second-story glass window at dawn",
+ "description": "Before smartphone alarms and digital clocks, waking up on time was a matter of survival. From professional window-knockers using pea shooters to candles filled with heavy iron nails, here is how regular people woke up before modern technology.",
  "tags": [
-  "history of refrigerators",
-  "ice harvesting",
-  "everyday life in the past",
-  "forgotten jobs",
-  "how people lived",
-  "19th century life",
-  "history documentry",
-  "ice trade history",
-  "ancient ice houses"
+  "history of alarm clocks",
+  "knocker uppers history",
+  "how people lived in the past",
+  "forgotten Victorian jobs",
+  "history documentary",
+  "daily life in history",
+  "ancient inventions",
+  "industrial revolution life"
  ],
  "sources": [
-  "Smithsonian Magazine",
+  "BBC History",
   "Britannica",
-  "Museum of Science Boston",
-  "BBC History"
+  "Smithsonian Magazine",
+  "Science Museum Group UK"
  ],
  "chapters": [
   {
-   "title": "The Summer Milk Problem",
+   "title": "The High Stakes of Waking Up",
    "beats": [
     {
-     "say": "Imagine it is July 1840 in a bustling city like New York or London, and you have just purchased a fresh pitcher of milk. Left on a kitchen counter in the summer heat, within hours it turns into a sour, curdled mass swarming with flies.",
+     "say": "Imagine standing outside a dark window in 1890s London, holding a long bamboo pole, tapping softly on a second-floor windowpane.",
      "visual": {
       "type": "art",
-      "prompt": "A 1840s woman in a humble kitchen looking dismayed at a clay pitcher of spoiled curdled milk on a wooden table"
+      "prompt": "A man in late Victorian clothing standing on a cobblestone street at dawn holding a long bamboo stick reaching up to a window"
      }
     },
     {
-     "say": "Before the advent of modern electric cooling, preserving fresh food through hot summer months was a relentless daily struggle that spoiled household meals, caused immense economic waste, and repeatedly spread deadly foodborne diseases.",
+     "say": "If you slept late during the Industrial Era in 19th-century Britain, you did not just miss breakfast; you risked losing your daily wages, your job, or even your home.",
      "visual": {
       "type": "art",
-      "prompt": "A 19th century family sitting at a dining table looking unhappily at flies hovering around a bowl of meat"
+      "prompt": "An anxious 19th century factory worker running down a misty street towards heavy iron gates"
      }
     },
     {
-     "say": "For most of the nineteenth century, major cities relied almost entirely on natural ice harvested from frozen lakes and rivers during winter, though primitive artificial ice plants began emerging late in the century.",
+     "say": "Waking up on time was a matter of economic survival for millions of working-class families during the rapid growth of factory manufacturing.",
      "visual": {
       "type": "card",
-      "big": "NATURAL ICE",
-      "small": "19th-century cities depended on winter lake harvests"
+      "big": "1 WAKE UP LATE",
+      "small": "Lost wages, jobs, or homes in the 1800s"
      }
     },
     {
-     "say": "Thousands of years before industrialization, ancient civilizations devised sophisticated architectural techniques to cheat the desert heat and store winter cold long into the summer months.",
+     "say": "Before affordable mechanical alarm clocks became widely available, keeping a strict early schedule was extremely difficult for ordinary laborers.",
      "visual": {
       "type": "art",
-      "prompt": "Ancient Persian builders constructing a massive conical mud-brick structure under a blazing hot sun"
+      "prompt": "A dark 19th century bedroom with a weary worker asleep under heavy blankets while the morning sky brightens outside"
      }
     },
     {
-     "say": "Historians note that around 400 BC, Persian engineers in modern-day Iran constructed Yakhchāls—massive, domed mud-brick structures featuring deep subterranean pits insulated by thick walls and cooled by subterranean aqueducts and wind towers.",
+     "say": "Textile mills and iron foundries in industrial cities like Manchester and Leeds operated on unforgiving schedules, locking their gates the exact minute shift work began.",
      "visual": {
       "type": "art",
-      "prompt": "Cross-section of a Persian Yakhchal showing a large underground room full of ice beneath a tall dome"
+      "prompt": "An imposing dark red brick Victorian factory with a large iron gate closing firmly shut"
      }
     },
     {
-     "say": "In ancient Rome, records from authors like Pliny the Elder indicate Emperor Nero in the first century AD dispatched royal couriers into the Apennine Mountains to fetch packed snow, insulating it with straw to chill his drinks and preserved foods.",
+     "say": "If a worker arrived even five minutes late, factory overseers often locked them out, stripping them of a full day of vital earnings.",
      "visual": {
       "type": "art",
-      "prompt": "A Roman courier sprinting down a snowy mountain path carrying a heavy burlap sack on his back"
+      "prompt": "A stern factory overseer pointing away from a gate while a disappointed worker stands outside"
      }
     },
     {
-     "say": "However, mountain snow pits and Persian desert domes were expensive luxuries reserved for emperors and wealthy elites. How did ordinary working families preserve their food when Western cities exploded in population during the 1800s?",
+     "say": "So how did thousands of industrial workers across 19th-century cities wake up together at five in the morning without modern alarm technology?",
      "visual": {
       "type": "art",
-      "prompt": "A crowded 1800s London street filled with horse carriages, market stalls, and tenement buildings"
+      "prompt": "A wide view of a crowded 1800s industrial city skyline with smoking chimneys at dawn"
+     }
+    },
+    {
+     "say": "The solution was a unique cottage industry of professional human sleep-disturbers hired specifically to wake people up for early morning shifts.",
+     "visual": {
+      "type": "art",
+      "prompt": "A cheerful middle-aged man carrying a long light wooden pole walking along a residential street"
+     }
+    },
+    {
+     "say": "How did these professional sleep-disturbers ensure they woke their paying clients on time, without accidentally waking up an entire residential street?",
+     "visual": {
+      "type": "art",
+      "prompt": "A close-up of a wooden pole gently tapping against a glass window pane"
      }
     }
    ]
   },
   {
-   "title": "The Dangerous Ice Harvest",
+   "title": "The Human Alarm Clocks",
    "beats": [
     {
-     "say": "The answer lay frozen across northern lakes and ponds every winter, sparking a massive international commercial trade driven by sheer human labor and animal muscle power.",
+     "say": "Enter the knocker-upper, a professional hired by workers in industrial Britain to act as a living, human alarm clock.",
      "visual": {
       "type": "art",
-      "prompt": "A wide view of a frozen lake in winter with dozens of workers and horse teams harvesting ice"
+      "prompt": "A knocker-upper in a heavy coat tapping on a second-story window while holding a notebook"
      }
     },
     {
-     "say": "A single harvested block of commercial lake ice routinely weighed between one hundred and three hundred pounds, depending on its thickness.",
+     "say": "Every morning long before sunrise, these workers walked cold cobblestone streets carrying long bamboo poles or lightweight wooden sticks.",
+     "visual": {
+      "type": "art",
+      "prompt": "A woman wearing a traditional shawl walking along a dark gas-lit Victorian street at dawn"
+     }
+    },
+    {
+     "say": "They tapped gently on upper bedroom windows until the client appeared at the glass to signal they were awake and ready for work.",
+     "visual": {
+      "type": "art",
+      "prompt": "A sleepy man opening his window sash to wave to a knocker-upper standing below"
+     }
+    },
+    {
+     "say": "Clients paid a few pence per week for this personal service, requesting specific minutes for their morning wake-up calls.",
      "visual": {
       "type": "card",
-      "big": "300 POUNDS",
-      "small": "Weight of a single harvested block of lake ice"
+      "big": "3 PENCE",
+      "small": "Average weekly cost per client in 1890"
      }
     },
     {
-     "say": "Beginning in the 1820s and 1830s, thousands of laborers gathered on frozen waters across New England—most notably Fresh Pond in Cambridge, Massachusetts—equipped with specialized heavy iron tools.",
+     "say": "Some knocker-uppers did not use long poles at all; instead, they carried hollow blowpipes to shoot dried peas at second-story windowpanes.",
      "visual": {
       "type": "art",
-      "prompt": "1830s ice harvesters dressed in thick woolen coats holding long metal saws on a frozen lake surface"
+      "prompt": "A woman holding a long blowpipe pea shooter aimed upward toward a window"
      }
     },
     {
-     "say": "First, heavy draft horses pulling specialized ice plows fitted with iron blades scored deep, uniform grid lines across the thick frozen surface, transforming the lake into a giant checkered board.",
+     "say": "In East London during the 1930s, a well-known knocker-upper named Mary Smith became famous for shooting dried peas at high window glass every morning.",
      "visual": {
       "type": "art",
-      "prompt": "A heavy draft horse dragging a specialized iron plow across ice, cutting straight grooves into the frozen sheet"
+      "prompt": "Mary Smith blowing dried peas through a tube toward a glass window on a bright morning"
      }
     },
     {
-     "say": "Next, workers standing precariously on slippery edges used massive hand saws to cut along the scored grooves, detaching long floating rafts of ice up to thirty feet long that were channeled toward shore.",
+     "say": "This clever pea-shooter method created localized noise, ensuring night-shift neighbors sleeping nearby were not disturbed by loud knocking.",
      "visual": {
       "type": "art",
-      "prompt": "Two men using a long handsaw to cut open a channel in thick blue lake ice"
+      "prompt": "Dried peas bouncing softly off a clear glass window pane"
      }
     },
     {
-     "say": "Ice harvesting was perilous work. Laborers regularly slipped into freezing water, suffered severe frostbite in sub-zero winds, or risked broken limbs under shifting multi-ton ice blocks.",
+     "say": "This historic profession raises an obvious question: who woke up the knocker-upper before their morning rounds began?",
      "visual": {
       "type": "art",
-      "prompt": "An ice harvester being pulled out of freezing lake water by his crewmates using thick ropes"
+      "prompt": "A knocker-upper sleeping in a chair next to an oil lamp, looking tired"
      }
     },
     {
-     "say": "Work horses faced grave danger on thin ice. If a draft horse broke through the surface, workers quickly tightened a choke rope around its neck, temporarily cutting off its air so it would stop kicking wildly until pulled out onto wooden planks.",
+     "say": "Historians note that many were night watchmen who worked until dawn, while others rested during daytime hours to stay alert at night.",
      "visual": {
       "type": "art",
-      "prompt": "Workers using wooden ramps and ropes to carefully rescue a large horse from a hole in lake ice"
+      "prompt": "A night watchman holding a warm lantern walking along a quiet street at midnight"
      }
     },
     {
-     "say": "An ambitious Boston entrepreneur named Frederic Tudor recognized that northern ice could be sold to warm southern climates, earning him the nickname the 'Ice King.'",
+     "say": "But what methods did people rely on centuries before industrial factories and professional knocker-uppers even existed?",
      "visual": {
       "type": "art",
-      "prompt": "Portrait of Frederic Tudor in 1840s merchant attire standing proudly in front of a wooden cargo ship"
-     }
-    },
-    {
-     "say": "Though critics initially mocked his ideas, Tudor began shipping ice packed in insulating sawdust from New England to Martinique in 1806, and eventually expanded his global trade network as far as Calcutta, India, by 1833.",
-     "visual": {
-      "type": "art",
-      "prompt": "Dockworkers unloading giant blocks of ice packed in yellow sawdust from a wooden ship in sunny India"
-     }
-    },
-    {
-     "say": "While international ice shipping generated vast fortunes for merchants, delivering those heavy frozen blocks into crowded urban apartment kitchens presented a whole new logistical challenge.",
-     "visual": {
-      "type": "art",
-      "prompt": "A Victorian city street with a horse-drawn wooden delivery wagon loaded with clear ice blocks"
+      "prompt": "A medieval farmer standing outside a simple wooden cottage looking up at the sky"
      }
     }
    ]
   },
   {
-   "title": "The Iceman's Daily Route",
+   "title": "The Secret of Segmented Sleep",
    "beats": [
     {
-     "say": "Throughout the late nineteenth century, city streets echoed every summer morning with the heavy clatter of horse-drawn delivery wagons bringing fresh natural ice to residential neighborhoods.",
+     "say": "Long before industrial clock schedules dominated daily life, humans aligned their sleep with natural light cycles and biological rhythms.",
      "visual": {
       "type": "art",
-      "prompt": "An 1880s ice delivery wagon moving down a brick-paved city street lined with brownstone houses"
+      "prompt": "An ancient family resting around a soft hearth fire inside a stone cottage"
      }
     },
     {
-     "say": "Residents placed square cardboard ice cards in their front windows, rotating them so the top number—such as 25, 50, 75, or 100—indicated how many pounds of ice they needed delivered that day.",
+     "say": "Historians like A. Roger Ekirch suggest that medieval Europeans rarely slept in one continuous eight-hour block through the night.",
      "visual": {
       "type": "art",
-      "prompt": "Close-up of a glass apartment window displaying a square cardboard sign with the big bold number 50"
+      "prompt": "A historical bedroom scene showing someone sitting up in bed reading by candle light"
      }
     },
     {
-     "say": "The local iceman became an essential neighborhood figure, wearing a heavy leather shoulder pad or canvas cape to protect his clothing from melting water and sharp frozen edges.",
-     "visual": {
-      "type": "art",
-      "prompt": "An 1890s iceman in a cloth cap and sturdy leather shoulder apron carrying iron ice tongs"
-     }
-    },
-    {
-     "say": "Using heavy iron carrying tongs, the iceman hoisted a fifty-pound ice block onto his protected shoulder, climbing multiple flights of steep tenement stairs to deliver it directly into domestic kitchens.",
-     "visual": {
-      "type": "art",
-      "prompt": "An iceman carrying a large block of ice up a narrow wooden apartment staircase"
-     }
-    },
-    {
-     "say": "A busy urban iceman routinely climbed dozens of staircases every day while hauling fifty to one hundred pounds of melting ice.",
+     "say": "Instead, historical records indicate many people practiced what researchers call segmented or biphasic sleep, divided into two distinct periods.",
      "visual": {
       "type": "card",
-      "big": "4 FLIGHTS",
-      "small": "Daily climb carrying 50-lb ice blocks to apartments"
+      "big": "TWO SLEEPS",
+      "small": "Standard human sleep pattern until the 1800s"
      }
     },
     {
-     "say": "On scorching summer days, neighborhood children eagerly followed behind the delivery wagon, gathering small ice chips shaved off during cutting as a refreshing treat.",
+     "say": "They typically fell into a first sleep after dusk, woke around midnight for an hour or two, and then had a second sleep until dawn.",
      "visual": {
       "type": "art",
-      "prompt": "Victorian children in simple clothes gathering happily around the back of an ice wagon to eat ice chips"
+      "prompt": "A medieval person tending a small fireplace in the middle of a dark quiet night"
      }
     },
     {
-     "say": "Inside the home, the ice was placed into an icebox—a wooden cabinet patented in early form by Maryland businessman Thomas Moore in 1802, lined with zinc or tin and insulated with cork, sawdust, or mineral wool.",
+     "say": "During that quiet waking period around midnight, people read, prayed, tended household fires, or checked on farm animals.",
      "visual": {
       "type": "art",
-      "prompt": "A late-19th-century polished oak icebox standing in a cozy kitchen, top door opened showing a block of ice"
+      "prompt": "A medieval villager carrying a lantern into a quiet barn with cows sleeping"
      }
     },
     {
-     "say": "Cold air naturally sank from the upper ice compartment down into the lower food shelves, keeping milk, butter, and fresh meats cold for several days before the block completely melted.",
+     "say": "To wake up around dawn, rural communities relied on nature, particularly roosters whose internal circadian rhythms trigger early morning crowing.",
      "visual": {
       "type": "art",
-      "prompt": "Inside view of an icebox showing shelves filled with glass milk bottles, butter blocks, and fresh meat"
+      "prompt": "A rooster standing atop a wooden fence crowing as the sun begins to rise behind hills"
      }
     },
     {
-     "say": "Underneath every home icebox sat a dedicated drip pan to collect the continuous meltwater. If a family forgot to empty the pan daily, the water overflowed across their wooden kitchen floors.",
+     "say": "Travelers and soldiers also used a physical trick documented in historical accounts: drinking substantial amounts of water right before bedtime.",
      "visual": {
       "type": "art",
-      "prompt": "A spilled metal drip pan under a wooden icebox with water spreading across kitchen floorboards"
+      "prompt": "A traveler in ancient clothes drinking deeply from a heavy earthenware jug before bed"
      }
     },
     {
-     "say": "Although iceboxes fundamentally transformed domestic food storage, by the late nineteenth century, the natural ice used inside them began posing serious health risks.",
+     "say": "The resulting full bladder acted as a reliable biological alarm, forcing the sleeper awake early in the morning out of physical necessity.",
      "visual": {
       "type": "art",
-      "prompt": "A close-up of a melting ice block inside an icebox with murky water droplets trickling down"
+      "prompt": "A person waking up quickly in bed looking uncomfortable as morning sun comes through the window"
+     }
+    },
+    {
+     "say": "But what if someone needed to wake up at a precise hour in the middle of a dark, moonless night?",
+     "visual": {
+      "type": "art",
+      "prompt": "An ancient scholar sitting at a desk filled with parchment scrolls under pitch-black night skies"
      }
     }
    ]
   },
   {
-   "title": "Dirty Ice & The Great Shortage",
+   "title": "Fire, Water, and Falling Nails",
    "beats": [
     {
-     "say": "As industrial cities grew exponentially, chemical plants, steamships, and untreated municipal sewage dumped raw contaminants directly into the rivers and lakes where ice was harvested every winter.",
+     "say": "When ancient civilizations needed more precise night timing, they turned to natural elements like fire and water.",
      "visual": {
       "type": "art",
-      "prompt": "1890s brick factories dumping dark smoky runoff into a river near a winter ice harvesting site"
+      "prompt": "An ancient chemist watching water slowly drip through a bronze vessel"
      }
     },
     {
-     "say": "Contaminated natural river ice emerged as a recognized public health hazard, contributing to seasonal outbreaks of deadly illnesses.",
+     "say": "In ancient China during the Song Dynasty and medieval Europe, people burned marked candle clocks designed to consume wax at a steady rate.",
+     "visual": {
+      "type": "art",
+      "prompt": "A tall wax candle marked with horizontal line increments standing on a wooden table"
+     }
+    },
+    {
+     "say": "To turn a candle into a timed alarm, users inserted small iron nails directly into the wax at specific hourly markers.",
+     "visual": {
+      "type": "art",
+      "prompt": "A close-up of a wax candle with small metal nails stuck into its side at regular intervals"
+     }
+    },
+    {
+     "say": "They positioned a heavy metal pan or bronze plate directly underneath the candle base on a wooden table.",
+     "visual": {
+      "type": "art",
+      "prompt": "A metal tray resting beneath a burning candle on a simple bedside stool"
+     }
+    },
+    {
+     "say": "As the burning wax melted down to the marker, the loosened nail fell and struck the metal tray with a loud, sudden clang.",
+     "visual": {
+      "type": "art",
+      "prompt": "An iron nail dropping out of soft candle wax toward a shiny metal plate"
+     }
+    },
+    {
+     "say": "That sharp metallic sound served as an effective audible wake-up signal for scholars, monks, or nighttime watchmen.",
      "visual": {
       "type": "card",
-      "big": "TYPHOID RISK",
-      "small": "Polluted river ice carried deadly bacteria"
+      "big": "CLANG!",
+      "small": "Heavy iron nails dropping onto metal trays"
      }
     },
     {
-     "say": "Although natural ice appeared clear to the eye, late nineteenth-century bacteriological studies by public health scientists revealed that frozen river water harbored active pathogens causing typhoid fever, cholera, and dysentery.",
+     "say": "Ancient Greeks and Romans built regulated water clocks known as clepsydras, where dripping water slowly filled a marked measuring container.",
      "visual": {
       "type": "art",
-      "prompt": "A 1890s scientist looking through a brass microscope at a sample of clear water in a glass tube"
+      "prompt": "An elaborate Greek water clock made of decorated ceramic jars dripping water into a base"
      }
     },
     {
-     "say": "Because families routinely placed raw harvested ice directly into drinking water pitchers and food containers, contaminated ice contributed to severe disease outbreaks, particularly among infants.",
+     "say": "Around the 4th century BC in Athens, the philosopher Plato reportedly designed an advanced water clock that forced air through a pipe to produce a whistling sound.",
      "visual": {
       "type": "art",
-      "prompt": "A concerned mother tending to a sick child resting in a wooden bed in a late Victorian room"
+      "prompt": "Ancient Greek philosopher Plato inspecting a complex vessel mechanism with air pipes"
      }
     },
     {
-     "say": "A critical turning point occurred during the winter of 1889 to 1890, when unseasonably mild temperatures swept across North America and Western Europe.",
+     "say": "In medieval Asian households, people used slow-burning incense clocks fitted with small metal weights suspended by thin threads.",
      "visual": {
       "type": "art",
-      "prompt": "A muddy riverbank in middle of winter with melting thin ice patches under a cloudy overcast sky"
+      "prompt": "A spiral incense coil burning slowly with small bronze balls suspended by thin threads"
      }
     },
     {
-     "say": "Lakes failed to freeze to commercial thickness, causing the infamous 'Ice Famine of 1890.' Ice prices skyrocketed, meatpacking houses suffered massive losses, and medical facilities faced acute shortages.",
+     "say": "When the glowing ember burned through the thread, the suspended weight dropped onto a resonant brass gong below.",
      "visual": {
       "type": "art",
-      "prompt": "A worried butcher looking at spoiled meat hanging in his shop behind a 'NO ICE' paper sign"
+      "prompt": "A tiny bronze weight striking a polished brass gong with a golden spark vibration"
      }
     },
     {
-     "say": "The crisis proved that relying on unpredictable winter weather and polluted waterways was unsustainable, accelerating the search for mechanical refrigeration.",
+     "say": "These ingenious mechanical devices worked well for individuals, but how did entire communities synchronize their morning routines?",
      "visual": {
       "type": "art",
-      "prompt": "An inventor in a 1910 workshop examining blueprints surrounded by copper coils and metal valves"
+      "prompt": "A crowded village square in medieval Europe with people bustling under morning skies"
      }
     }
    ]
   },
   {
-   "title": "The Box That Changed Everything",
+   "title": "Loud Bells and Factory Whistles",
    "beats": [
     {
-     "say": "The modern home revolution began in 1913 when engineer Fred W. Wolf invented the DOMELRE in Chicago, followed in 1927 by General Electric's mass-produced 'Monitor Top' refrigerator.",
+     "say": "For centuries across Europe, waking up was primarily a community experience coordinated by giant public bells.",
      "visual": {
       "type": "art",
-      "prompt": "A vintage 1920s white GE Monitor Top refrigerator with its distinct top compressor standing in a kitchen"
+      "prompt": "A massive bronze church bell swinging inside a tall stone tower top"
      }
     },
     {
-     "say": "In 1927, GE's Monitor Top sold for around five hundred and twenty dollars—at a time when a brand-new Ford automobile could be purchased for under five hundred dollars.",
+     "say": "In medieval monasteries, church bells rang at specific night hours to wake monks for compulsory early prayers, such as Matins.",
+     "visual": {
+      "type": "art",
+      "prompt": "Medieval monks in dark robes walking through a torch-lit stone abbey courtyard"
+     }
+    },
+    {
+     "say": "Towns across 14th-century Europe adopted communal bell towers to announce morning gate openings, market times, and the official start of work.",
      "visual": {
       "type": "card",
-      "big": "$520 COST",
-      "small": "In 1927, a fridge cost more than a new Ford car"
+      "big": "4:00 AM",
+      "small": "First morning bell rang across medieval towns"
      }
     },
     {
-     "say": "These early units utilized electric motors and compressors to circulate chemical refrigerants like sulfur dioxide through sealed coils, extracting heat from the insulated interior compartment.",
+     "say": "Night watchmen and town criers walked dark streets, ringing small handbells and shouting the hour to keep residents informed and safe.",
      "visual": {
       "type": "art",
-      "prompt": "Diagram illustration of cooling gas circulating through vintage refrigerator coils absorbing heat"
+      "prompt": "A medieval night guard holding a staff and lantern calling out into a quiet street"
      }
     },
     {
-     "say": "As manufacturing scaled up and costs dropped, electric refrigerators shifted from luxury items to standard appliances; by 1950, over eighty percent of American households owned an electric refrigerator.",
+     "say": "When steam power transformed manufacturing during the Industrial Revolution in the 19th century, factory owners installed massive steam whistles.",
      "visual": {
       "type": "art",
-      "prompt": "A cheerful 1950s suburban kitchen with a mother placing fresh fruits inside a large pastel-green refrigerator"
+      "prompt": "A high-pressure steam whistle on top of a factory roof releasing a cloud of white steam"
      }
     },
     {
-     "say": "Within a few decades, an entire global industry vanished, putting thousands of lake ice harvesters, ice-carters, and traditional icebox craftsmen out of work.",
+     "say": "Known as mill whistles, these loud acoustic signals blasted across industrial towns in Britain and North America to summon workers.",
      "visual": {
       "type": "art",
-      "prompt": "An abandoned wooden ice wagon sitting rusted in a grassy field with wild weeds growing around wheels"
+      "prompt": "Row houses in a 1800s industrial town with steam blowing across foggy rooftops"
      }
     },
     {
-     "say": "Humanity had transitioned from ancient Persian mud-brick Yakhchāls and perilous winter lake harvests to a quiet, automatic cooling appliance operating in modern kitchens.",
+     "say": "Yet despite loud civic bells and factory whistles, individual workers still sought personal control over their morning sleep schedules.",
      "visual": {
       "type": "art",
-      "prompt": "A sleek modern kitchen at night with the refrigerator door open, illuminating a clean fully stocked interior"
+      "prompt": "A tired 19th century family sitting around a small breakfast table in their cottage home"
      }
     },
     {
-     "say": "If you had lived in the 1850s, would you have taken on the extreme dangers of winter ice harvesting? Tell us your thoughts in the comments below!",
+     "say": "What technological breakthrough finally allowed ordinary people to set private, reliable alarm times right inside their own bedrooms?",
      "visual": {
       "type": "art",
-      "prompt": "A historical ice harvester standing on ice looking directly at the camera holding his iron ice pike"
+      "prompt": "An early brass clock sitting on a wooden nightstand next to a glowing oil lamp"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Invention That Silenced the Streets",
+   "beats": [
+    {
+     "say": "In 1787, an American clockmaker named Levi Hutchins of Concord, New Hampshire, constructed one of the earliest mechanical alarm clocks in the United States.",
+     "visual": {
+      "type": "art",
+      "prompt": "Clockmaker Levi Hutchins working at a wooden workbench filled with brass gears and tools"
+     }
+    },
+    {
+     "say": "However, his custom device was built into an upright cabinet and could only ring at one fixed time: four o'clock in the morning.",
+     "visual": {
+      "type": "card",
+      "big": "1787",
+      "small": "First American alarm clock could only ring at 4 AM"
+     }
+    },
+    {
+     "say": "Hutchins created the clock exclusively for his personal routine, needing to awaken reliably before sunrise for his daily work.",
+     "visual": {
+      "type": "art",
+      "prompt": "Levi Hutchins placing a small hammer against a brass bell inside a wooden clock case"
+     }
+    },
+    {
+     "say": "It was not until 1847 that French inventor Antoine Redier patented an adjustable mechanical alarm clock that allowed users to set any designated hour.",
+     "visual": {
+      "type": "art",
+      "prompt": "French inventor Antoine Redier holding a small portable brass desk clock"
+     }
+    },
+    {
+     "say": "By the early 20th century, mass manufacturing by companies like Westclox made spring-wound alarm clocks affordable for working-class households.",
+     "visual": {
+      "type": "art",
+      "prompt": "An assembly line in a 1900s factory where workers assemble twin-bell alarm clocks"
+     }
+    },
+    {
+     "say": "As affordable clocks spread across industrial nations, human knocker-uppers gradually vanished from city streets by the mid-20th century.",
+     "visual": {
+      "type": "art",
+      "prompt": "An elderly knocker-upper leaning his long wooden pole against a wall as modern streetlights turn on"
+     }
+    },
+    {
+     "say": "Today, billions of people awaken to customizable digital tones and vibrating alerts produced by small smartphones beside their beds.",
+     "visual": {
+      "type": "art",
+      "prompt": "A modern cozy bedroom with a glowing smartphone on a nightstand displaying morning light"
+     }
+    },
+    {
+     "say": "We no longer rely on dropping iron nails, full bladders, or bamboo poles tapping on window glass to start our morning routines.",
+     "visual": {
+      "type": "art",
+      "prompt": "A split view showing an ancient candle clock next to a modern smartphone"
+     }
+    },
+    {
+     "say": "How do you wake up every morning—and would you ever trust a Victorian knocker-upper with a pea shooter to wake you on time? Let us know in the comments below.",
+     "visual": {
+      "type": "art",
+      "prompt": "A warm playful illustration of a person waking up smiling in bed with a morning cup of tea"
      }
     }
    ]
