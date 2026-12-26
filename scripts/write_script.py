@@ -1,15 +1,15 @@
 """Gemini (free tier) writes + fact-checks today's episode -> out/episode.json"""
-import json, os, sys, time, urllib.request
+import json, os, sys, time, urllib.request, urllib.error
 
 out = sys.argv[1] if len(sys.argv) > 1 else "out"
 KEY = os.environ["GEMINI_API_KEY"]
 
-def pick_model():
-    """Use GEMINI_MODEL if set; otherwise auto-pick the newest stable Flash model this key can use."""
+def pick_models():
+    """GEMINI_MODEL first if set, then every stable Flash model this key can use, newest first.
+    On 429 (daily quota of one model used up) the next model is tried."""
     want = os.environ.get("GEMINI_MODEL", "").strip()
     r = json.load(urllib.request.urlopen(f"https://generativelanguage.googleapis.com/v1beta/models?key={KEY}&pageSize=1000", timeout=60))
     names = [m["name"].split("/", 1)[1] for m in r.get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
-    if want and want in names: return want
     bad = ("preview", "exp", "image", "tts", "live", "audio", "embedding", "thinking", "learnlm", "gemma")
     def ver(n):
         import re
@@ -17,24 +17,33 @@ def pick_model():
     flash = [n for n in names if "flash" in n and not any(b in n for b in bad)]
     flash.sort(key=lambda n: (ver(n), "lite" not in n, n.endswith("latest")), reverse=True)
     pool = flash or [n for n in names if n.startswith("gemini")]
+    if want and want in names: pool = [want] + [n for n in pool if n != want]
     if not pool: raise SystemExit("no usable Gemini model for this key")
-    return pool[0]
+    return pool[:6]
 
-MODEL = pick_model(); print("Gemini model:", MODEL)
+MODELS = pick_models(); print("Gemini models:", ", ".join(MODELS))
 used_path = "data/topics_used.json"
 used = json.load(open(used_path)) if os.path.exists(used_path) else []
 
 def gemini(prompt, schema_hint=True):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={KEY}"
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.9}}
-    for attempt in range(4):
-        try:
-            req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
-            r = json.load(urllib.request.urlopen(req, timeout=120))
-            return json.loads(r["candidates"][0]["content"]["parts"][0]["text"])
-        except Exception as e:
-            print("gemini retry", attempt, e); time.sleep(10 * (attempt + 1))
+    for model in MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={KEY}"
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
+                r = json.load(urllib.request.urlopen(req, timeout=120))
+                out = json.loads(r["candidates"][0]["content"]["parts"][0]["text"])
+                print("Gemini model used:", model)
+                return out
+            except urllib.error.HTTPError as e:
+                print("gemini", model, "retry", attempt, e)
+                if e.code == 429 and attempt >= 1:
+                    break                     # quota of this model is used up: next model
+                time.sleep(15 * (attempt + 1))
+            except Exception as e:
+                print("gemini", model, "retry", attempt, e); time.sleep(10 * (attempt + 1))
     raise SystemExit("Gemini failed")
 
 STYLE = ("flat 2D cartoon illustration, clean bold outlines, warm muted storybook colors, "
