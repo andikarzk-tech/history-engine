@@ -30,16 +30,19 @@ def cover(img, w, h):
     return img[y0:y0 + h, x0:x0 + w]
 
 
+def read_image(path):
+    """None when the file is missing or broken (a cut-off download must not stop the episode)."""
+    return cv2.imread(path) if path and os.path.exists(path) else None
+
+
 def load_bg(path):
-    if path and os.path.exists(path):
-        return np_to_surface(cover(cv2.imread(path), W, H))
-    return bg_fallback.street()
+    img = read_image(path)
+    return bg_fallback.street() if img is None else np_to_surface(cover(img, W, H))
 
 
 def load_card(path):
-    if path and os.path.exists(path):
-        return np_to_surface(cover(cv2.imread(path), 400, 400))
-    return None
+    img = read_image(path)
+    return None if img is None else np_to_surface(cover(img, 400, 400))
 
 
 class Episode:
@@ -254,6 +257,12 @@ def render(outdir):
                     "-c:a", "aac", "-b:a", "160k", "-shortest", os.path.join(outdir, "final.mp4")], check=True)
 
 
+def put(out, i, sig, g=1.0):
+    """Mix sig into out from sample i; whatever falls past the end is dropped."""
+    j = min(len(out), i + len(sig))
+    if 0 <= i < j: out[i:j] += g * sig[:j - i]
+
+
 def music(n, sr, rng):
     """Soft royalty-free procedural music bed (plucked chords, 96 bpm)."""
     out = np.zeros(n); beat = 60 / 96
@@ -264,10 +273,10 @@ def music(n, sr, rng):
         for j, note in enumerate(chord if k % 2 == 0 else chord[::-1][:2]):
             f0 = 440 * 2 ** ((note - 69) / 12); L = int(beat * 1.6 * sr); tt = np.arange(L) / sr
             sig = (np.sin(2 * np.pi * f0 * tt) + 0.3 * np.sin(4 * np.pi * f0 * tt)) * np.exp(-tt * 3.2)
-            i = int((t0 + j * 0.03) * sr); jj = min(n, i + L); out[i:jj] += sig[:jj - i] * 0.5
+            put(out, int((t0 + j * 0.03) * sr), sig, 0.5)
         if k % 4 == 0:
             f0 = 440 * 2 ** ((chord[0] - 12 - 69) / 12); L = int(beat * 3.5 * sr); tt = np.arange(L) / sr
-            sig = np.sin(2 * np.pi * f0 * tt) * np.exp(-tt * 1.2); i = int(t0 * sr); jj = min(n, i + L); out[i:jj] += sig[:jj - i] * 0.6
+            sig = np.sin(2 * np.pi * f0 * tt) * np.exp(-tt * 1.2); put(out, int(t0 * sr), sig, 0.6)
         t0 += beat; k += 1
     return out / (np.abs(out).max() + 1e-9)
 
@@ -275,11 +284,9 @@ def music(n, sr, rng):
 def mix_audio(E, outdir):
     vo, sr = sf.read(os.path.join(outdir, "vo.wav"))
     if vo.ndim > 1: vo = vo.mean(1)
-    n = int((E.dur + 0.2) * sr); mix = np.zeros(n); mix[:len(vo)] += vo
+    n = int((E.dur + 0.2) * sr); mix = np.zeros(n); put(mix, 0, vo)
     rng = np.random.default_rng(1)
-    def add(t0, sig, g):
-        i = int(t0 * sr); j = min(n, i + len(sig))
-        if i < n: mix[i:j] += g * sig[:j - i]
+    def add(t0, sig, g): put(mix, int(t0 * sr), sig, g)
     for t0, kind in E.sfx:
         L = int({"step": 0.09, "whoosh": 0.35, "pop": 0.12}[kind] * sr); tt = np.arange(L) / sr
         if kind == "step":

@@ -25,42 +25,71 @@ MODELS = pick_models(); print("Gemini models:", ", ".join(MODELS))
 used_path = "data/topics_used.json"
 used = json.load(open(used_path)) if os.path.exists(used_path) else []
 
-def gemini(prompt, schema_hint=True):
+SPENT = set()                                     # models whose daily quota is gone (kept between calls)
+
+def gemini(prompt):
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.9}}
-    for model in MODELS:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={KEY}"
-        for attempt in range(3):
-            try:
-                req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
-                r = json.load(urllib.request.urlopen(req, timeout=120))
-                out = json.loads(r["candidates"][0]["content"]["parts"][0]["text"])
-                print("Gemini model used:", model)
-                return out
-            except urllib.error.HTTPError as e:
-                print("gemini", model, "retry", attempt, e)
-                if e.code == 429 and attempt >= 1:
-                    break                     # quota of this model is used up: next model
-                time.sleep(15 * (attempt + 1))
-            except Exception as e:
-                print("gemini", model, "retry", attempt, e); time.sleep(10 * (attempt + 1))
+    for rnd in range(2):
+        for model in MODELS:
+            if model in SPENT: continue
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={KEY}"
+            for attempt in range(2):
+                try:
+                    req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
+                    r = json.load(urllib.request.urlopen(req, timeout=90))
+                    res = json.loads(r["candidates"][0]["content"]["parts"][0]["text"])
+                    print("Gemini model used:", model)
+                    return res
+                except urllib.error.HTTPError as e:
+                    msg = e.read().decode("utf-8", "replace")
+                    daily = e.code == 429 and "PerDay" in msg
+                    print("gemini", model, "try", attempt, e, "(daily quota used up)" if daily else "")
+                    if daily: SPENT.add(model); break      # waiting does not help: next model now
+                    if attempt == 0: time.sleep(20)
+                except Exception as e:
+                    print("gemini", model, "try", attempt, e)
+                    if attempt == 0: time.sleep(10)
+        if rnd == 0:
+            print("every model failed, trying all of them again in 3 minutes"); SPENT.clear(); time.sleep(180)
     raise SystemExit("Gemini failed")
 
+ACTIONS = ("walk_in", "talk", "point_self", "point_bg", "surprised", "shrug", "think", "walk")
+
+def tidy(ep):
+    """Check the script has everything the later steps read, and repair small slips. Raises ValueError."""
+    if not isinstance(ep, dict): raise ValueError("not an object")
+    for k in ("topic", "fact_summary", "title", "caption"):
+        if not isinstance(ep.get(k), str) or not ep[k].strip(): raise ValueError(f"missing {k}")
+    beats = [b for b in ep.get("beats") or [] if isinstance(b, dict) and str(b.get("line") or "").strip()]
+    if not 4 <= len(beats) <= 9: raise ValueError(f"{len(beats)} beats")
+    for b in beats:
+        if b.get("action") not in ACTIONS: b["action"] = "talk"
+        try: b["pause"] = min(0.6, max(0.0, float(b.get("pause", 0.15))))
+        except (TypeError, ValueError): b["pause"] = 0.15
+        for k in ("card", "title_card"):
+            if not isinstance(b.get(k), str) or b[k].strip().lower() in ("", "null", "none"): b[k] = None
+        if not isinstance(b.get("scene"), str) or not b["scene"].strip(): b["scene"] = "a quiet old street"
+    tags = ep.get("hashtags")
+    ep["hashtags"] = [str(h) for h in tags] if isinstance(tags, list) else ["history", "historyfacts"]
+    ep["beats"] = beats
+    return ep
+
 def own_results():
-    """Our own biggest hits and flops (public numbers, refreshed daily by the viral lab)."""
-    import urllib.request, datetime
+    """Our own biggest hits and flops (public numbers, refreshed daily by the viral lab). Never stops the run."""
+    import datetime
     try:
         d = json.loads(urllib.request.urlopen(
             "https://raw.githubusercontent.com/andikarzk-tech/parallel-earth-studio/main/lab/stats.json", timeout=20).read())["htl"]
+        now = datetime.datetime.utcnow()
+        v = [x for x in d["videos"] if x.get("privacy") == "public" and (now - datetime.datetime.fromisoformat(x["date"])).days >= 2]
+        if len(v) < 5: return ""
+        v.sort(key=lambda x: -x["views"])
+        name = lambda x: x["title"].replace(" #shorts", "")
+        hits = "; ".join(f'"{name(x)}" ({x["views"]} views)' for x in v[:4])
+        flops = "; ".join(f'"{name(x)}" ({x["views"]})' for x in v[-3:])
     except Exception as e:
         print("own results unavailable:", e); return ""
-    now = datetime.datetime.utcnow()
-    v = [x for x in d["videos"] if x.get("privacy") == "public" and (now - datetime.datetime.fromisoformat(x["date"])).days >= 2]
-    if len(v) < 5:
-        return ""
-    v.sort(key=lambda x: -x["views"])
-    hits = "; ".join(f'"{x["title"].replace(" #shorts", "")}" ({x["views"]} views)' for x in v[:4])
-    flops = "; ".join(f'"{x["title"].replace(" #shorts", "")}" ({x["views"]})' for x in v[-3:])
     return (f"\nOUR OWN RESULTS (real viewers): hits: {hits}. Flops: {flops}. Pick a topic from the same family as the hits "
             "(surprising everyday object/job/habit people can picture instantly), never a repeat; avoid what the flops share.\n")
 
@@ -97,16 +126,25 @@ twist, shrug/think for the ending. Last beat compares with today and makes peopl
 Use at most 3 different scenes (reuse the exact same scene text for beats in the same place). Use 2-3 cards.
 English, simple words, conversational, punchy."""
 
-ep = gemini(PROMPT)
-check = gemini(f"""You are a strict history fact-checker. Claim: "{ep['fact_summary']}".
+def write():
+    ep = tidy(gemini(PROMPT))
+    check = gemini(f"""You are a strict history fact-checker. Claim: "{ep['fact_summary']}".
 Script lines: {json.dumps([b['line'] for b in ep['beats']])}
 Return JSON {{"accurate": true/false, "problems": "what is wrong or exaggerated, or empty",
 "fixed_lines": [same number of lines, minimally corrected so every statement is accurate]}}""")
-if not check.get("accurate", False):
-    fixed = check.get("fixed_lines") or []
-    if len(fixed) != len(ep["beats"]): raise SystemExit("fact-check failed: " + check.get("problems", ""))
-    for b, l in zip(ep["beats"], fixed): b["line"] = l
-    ep["fact_check_note"] = check.get("problems", "")
+    if not isinstance(check, dict): raise ValueError("fact-check answer is not an object")
+    if not check.get("accurate", False):
+        fixed = check.get("fixed_lines") or []
+        if len(fixed) != len(ep["beats"]) or not all(isinstance(l, str) and l.strip() for l in fixed):
+            raise ValueError(f"fact-check failed: {check.get('problems', '')}")
+        for b, l in zip(ep["beats"], fixed): b["line"] = l
+        ep["fact_check_note"] = check.get("problems", "")
+    return ep
+
+for n in range(3):                                # an unusable or untrue script is thrown away and written again
+    try: ep = write(); break
+    except ValueError as e: print("script", n, "rejected:", e)
+else: raise SystemExit("no usable script after 3 tries")
 for b in ep["beats"]:
     b["scene_prompt"] = f"{b['scene']}, {STYLE}"
     if b.get("card"): b["card_prompt"] = f"{b['card']}, single object centered, plain warm background, {STYLE}"
