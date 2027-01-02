@@ -4,7 +4,7 @@ on:
   push:
     branches: ["percobaan/**"]
 permissions:
-  contents: read
+  contents: write      # hanya untuk menyimpan hasil ke cabang percobaan ini
 jobs:
   suara:
     runs-on: ubuntu-latest
@@ -23,5 +23,8 @@ jobs:
           unzip -q rh.zip && mv Rhubarb-Lip-Sync-1.14.0-Linux rhubarb && chmod +x rhubarb/rhubarb
       - run: pip install -q -r requirements.txt
       - run: python gaya_baru/suara.py gaya_baru/episode/naskah.json out
-      - uses: actions/upload-artifact@v4
-        with: { name: suara, path: out, retention-days: 7 }
+      - name: Simpan hasil ke cabang ini
+        run: |
+          mkdir -p gaya_baru/hasil && cp out/vo.wav out/segs.json out/mouth.json gaya_baru/hasil/
+          git config user.name "history-bot" && git config user.email "bot@users.noreply.github.com"
+          git add gaya_baru/hasil && git commit -qm "hasil percobaan: suara" && git push -q origin HEAD:${{ github.ref_name }}
