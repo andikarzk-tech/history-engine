@@ -46,6 +46,24 @@ def gemini(prompt, schema_hint=True):
                 print("gemini", model, "retry", attempt, e); time.sleep(10 * (attempt + 1))
     raise SystemExit("Gemini failed")
 
+def own_results():
+    """Our own biggest hits and flops (public numbers, refreshed daily by the viral lab)."""
+    import urllib.request, datetime
+    try:
+        d = json.loads(urllib.request.urlopen(
+            "https://raw.githubusercontent.com/andikarzk-tech/parallel-earth-studio/main/lab/stats.json", timeout=20).read())["htl"]
+    except Exception as e:
+        print("own results unavailable:", e); return ""
+    now = datetime.datetime.utcnow()
+    v = [x for x in d["videos"] if x.get("privacy") == "public" and (now - datetime.datetime.fromisoformat(x["date"])).days >= 2]
+    if len(v) < 5:
+        return ""
+    v.sort(key=lambda x: -x["views"])
+    hits = "; ".join(f'"{x["title"].replace(" #shorts", "")}" ({x["views"]} views)' for x in v[:4])
+    flops = "; ".join(f'"{x["title"].replace(" #shorts", "")}" ({x["views"]})' for x in v[-3:])
+    return (f"\nOUR OWN RESULTS (real viewers): hits: {hits}. Flops: {flops}. Pick a topic from the same family as the hits "
+            "(surprising everyday object/job/habit people can picture instantly), never a repeat; avoid what the flops share.\n")
+
 STYLE = ("flat 2D cartoon illustration, clean bold outlines, warm muted storybook colors, "
          "eye-level view, empty floor in the lower third, no people, no text, no letters")
 PROMPT = f"""You write 25-35 second TikTok scripts for a faceless channel about how ordinary people lived in the past.
@@ -54,6 +72,7 @@ A cartoon host (a friendly man in a flat cap and brown coat) is on screen and sp
 Pick ONE surprising, well-documented fact about everyday life in history (jobs, homes, hygiene, food, school,
 transport, sleep, inventions before modern ones). It must be TRUE and verifiable in mainstream history sources;
 no myths, no exaggeration, no gore, no politics. Avoid these topics already used: {json.dumps(used[-60:])}
+{own_results()}
 
 Return JSON:
 {{
