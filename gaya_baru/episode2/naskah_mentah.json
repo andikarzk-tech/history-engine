@@ -1,33 +1,37 @@
 {
  "topic": "Victorian Lamplighters",
- "claim": "Before automated streetlights, Victorian lamplighters walked up to ten miles every evening to light hundreds of gas lamps by hand.",
+ "claim": "Victorian London gas street lamps were lit and extinguished by hand using long poles before clock timers were introduced.",
  "sources": [
-  "Science Museum Group: History of Gas Street Lighting",
-  "London Transport Museum: The Victorian Lamplighter",
-  "English Heritage: Gas Lighting in 19th-Century Britain"
+  "Museum of London",
+  "British Library History Collections",
+  "Science Museum Group"
  ],
- "caption": "Every Victorian streetlight had to be lit by hand every single evening! Could you do this job?",
+ "caption": "How street lamps were lit in Victorian London! Would you do this job?",
  "hashtags": [
   "history",
   "victorian",
-  "historytok",
-  "dailyhistory",
-  "lamplighter",
-  "streetlife"
+  "london",
+  "historyfacts",
+  "streetlamps"
  ],
  "beats": [
   {
-   "line": "Every single evening, a lamplighter lit each street lamp completely by hand.",
+   "line": "In old London, every single gas street lamp was lit by hand.",
    "pictures": [
     {
+     "show": "crowd",
+     "on": "London"
+    },
+    {
      "show": "lamp_lit",
+     "from": "gas",
      "on": "lamp"
     }
    ],
    "pause": 0.2
   },
   {
-   "line": "He carried a long pole through the cold dusk.",
+   "line": "Each dusk, a lamplighter carried a long pole with a flame.",
    "pictures": [
     {
      "show": "carry_pole",
@@ -37,51 +41,51 @@
    "pause": 0.2
   },
   {
-   "line": "A lamplighter walked ten miles every night across the dark city.",
+   "line": "By the 1820s, London had around fifty thousand gas lamps total.",
+   "pictures": [
+    {
+     "show": "lamp_lit",
+     "on": "lamps"
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "line": "At dawn, he came back and snuffed out the lamps again.",
+   "pictures": [
+    {
+     "show": "lamp_out",
+     "on": "snuffed"
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "line": "Today, only five lamplighters walk the city for thirteen hundred lamps.",
    "pictures": [
     {
      "show": "host_walks",
-     "on": "walked"
+     "on": "walk"
     }
    ],
    "pause": 0.2
   },
   {
-   "line": "A loud newsboy shouted as a rushing crowd passed by.",
+   "line": "Clock timers switch them on and off as days race past.",
    "pictures": [
     {
-     "show": "news_boy",
-     "on": "shouted"
-    },
-    {
-     "show": "crowd",
-     "from": "as",
-     "on": "crowd"
+     "show": "days_pass",
+     "on": "days"
     }
    ],
    "pause": 0.2
   },
   {
-   "line": "He had to run quickly, but always tipped his cap to passersby.",
-   "pictures": [
-    {
-     "show": "host_runs",
-     "on": "run"
-    },
-    {
-     "show": "tip_cap",
-     "from": "but",
-     "on": "cap"
-    }
-   ],
-   "pause": 0.2
-  },
-  {
-   "line": "Would you walk ten miles every night to turn on today's streetlights?",
+   "line": "Would you like lighting thousands of lamps by hand every evening?",
    "pictures": [
     {
      "show": "host_street",
-     "on": "streetlights",
+     "on": "you",
      "gesture": "shrug"
     }
    ],

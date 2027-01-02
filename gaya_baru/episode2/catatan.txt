@@ -1,9 +1,40 @@
+gemini gemini-3.8-flash try 0 HTTP 503
+gemini gemini-3.8-flash try 1 TimeoutError
+gemini gemini-3.8-flash try 2 HTTP 429
+gemini gemini-3.7-flash try 0 HTTP 429
+gemini gemini-3.7-flash try 1 HTTP 429
+gemini gemini-3.6-flash try 0 TimeoutError
 topic: Victorian Lamplighters
-claim: Before automated streetlights, Victorian lamplighters walked up to ten miles every evening to light hundreds of gas lamps by hand.
-  1. Every single evening, a lamplighter lit each street lamp completely by hand.  -> lamp_lit (from None, on lamp)
-  2. He carried a long pole through the cold dusk.  -> carry_pole (from None, on pole)
-  3. A lamplighter walked ten miles every night across the dark city.  -> host_walks (from None, on walked)
-  4. A loud newsboy shouted as a rushing crowd passed by.  -> news_boy (from None, on shouted); crowd (from as, on crowd)
-  5. He had to run quickly, but always tipped his cap to passersby.  -> host_runs (from None, on run); tip_cap (from but, on cap)
-  6. Would you walk ten miles every night to turn on today's streetlights?  -> host_street (from None, on streetlights)
-the topic did not survive the fact-check
+claim: Victorian London gas street lamps were lit and extinguished by hand using long poles before clock timers were introduced.
+  1. In old London, every single gas street lamp was lit by hand.  -> crowd (from None, on London); lamp_lit (from gas, on lamp)
+  2. Each dusk, a lamplighter carried a long pole with a flame.  -> carry_pole (from None, on pole)
+  3. By the 1820s, London had around fifty thousand gas lamps total.  -> lamp_lit (from None, on lamps)
+  4. At dawn, he came back and snuffed out the lamps again.  -> lamp_out (from None, on snuffed)
+  5. Today, only five lamplighters walk the city for thirteen hundred lamps.  -> host_walks (from None, on walk)
+  6. Clock timers switch them on and off as days race past.  -> days_pass (from None, on days)
+  7. Would you like lighting thousands of lamps by hand every evening?  -> host_street (from None, on you)
+gemini gemini-3.8-flash try 0 HTTP 429
+gemini gemini-3.8-flash try 1 HTTP 429
+gemini gemini-3.7-flash try 0 HTTP 429
+gemini gemini-3.7-flash try 1 HTTP 429
+  corrected: In old London, every single gas street lamp was lit by hand. -> In Victorian London, every gas street lamp was lit by hand. | The facts specify Victorian London rather than general old London.
+  corrected: Each dusk, a lamplighter carried a long pole with a flame. -> Each dusk, a lamplighter carried a pole with a burning wick. | The facts state the pole had a burning wick at the end, not a flame.
+  corrected: At dawn, he came back and snuffed out the lamps again. -> At dawn, he came back and put the lamps out again. | The facts state the lamplighter put the lamps out, not snuffed them out.
+  corrected: Today, only five lamplighters walk the city for thirteen hundred lamps. -> Today, only five lamplighters look after thirteen hundred lamps. | The facts state the lamplighters look after the lamps, not that they walk the city.
+  corrected: Clock timers switch them on and off as days race past. -> Clock timers now switch them on and off. | The phrase 'as days race past' is not supported by the facts.
+choices, round 1:
+  - line 4: "on" must be a word inside the part of the line that lamp_out covers
+  - line 5: host_walks does not show what "Today, only five lamplighters look after thirteen hundred lamps." says
+  - line 5: "on" must be a word inside the part of the line that host_walks covers
+  - line 6: days_pass does not show what "Clock timers now switch them on and off." says
+  - line 6: "on" must be a word inside the part of the line that days_pass covers
+gemini gemini-3.8-flash try 0 TimeoutError
+gemini gemini-3.8-flash try 1 HTTP 429
+gemini gemini-3.7-flash try 0 HTTP 429
+gemini gemini-3.7-flash try 1 HTTP 429
+gemini gemini-3.6-flash try 0 HTTP 503
+gemini gemini-3.6-flash try 1 HTTP 503
+gemini gemini-3.6-flash try 2 HTTP 503
+gemini gemini-3.5-flash try 0 HTTP 503
+choices, round 2:
+  - line 5: "Today, only five lamplighters look after thirteen hundred lamps." can be shown, for instance with lamp_lit
