@@ -1,0 +1,91 @@
+{
+ "topic": "Victorian Lamplighters",
+ "claim": "Before automated streetlights, Victorian lamplighters walked up to ten miles every evening to light hundreds of gas lamps by hand.",
+ "sources": [
+  "Science Museum Group: History of Gas Street Lighting",
+  "London Transport Museum: The Victorian Lamplighter",
+  "English Heritage: Gas Lighting in 19th-Century Britain"
+ ],
+ "caption": "Every Victorian streetlight had to be lit by hand every single evening! Could you do this job?",
+ "hashtags": [
+  "history",
+  "victorian",
+  "historytok",
+  "dailyhistory",
+  "lamplighter",
+  "streetlife"
+ ],
+ "beats": [
+  {
+   "line": "Every single evening, a lamplighter lit each street lamp completely by hand.",
+   "pictures": [
+    {
+     "show": "lamp_lit",
+     "on": "lamp"
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "line": "He carried a long pole through the cold dusk.",
+   "pictures": [
+    {
+     "show": "carry_pole",
+     "on": "pole"
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "line": "A lamplighter walked ten miles every night across the dark city.",
+   "pictures": [
+    {
+     "show": "host_walks",
+     "on": "walked"
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "line": "A loud newsboy shouted as a rushing crowd passed by.",
+   "pictures": [
+    {
+     "show": "news_boy",
+     "on": "shouted"
+    },
+    {
+     "show": "crowd",
+     "from": "as",
+     "on": "crowd"
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "line": "He had to run quickly, but always tipped his cap to passersby.",
+   "pictures": [
+    {
+     "show": "host_runs",
+     "on": "run"
+    },
+    {
+     "show": "tip_cap",
+     "from": "but",
+     "on": "cap"
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "line": "Would you walk ten miles every night to turn on today's streetlights?",
+   "pictures": [
+    {
+     "show": "host_street",
+     "on": "streetlights",
+     "gesture": "shrug"
+    }
+   ],
+   "pause": 0.2
+  }
+ ]
+}

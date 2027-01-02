@@ -1,0 +1,9 @@
+topic: Victorian Lamplighters
+claim: Before automated streetlights, Victorian lamplighters walked up to ten miles every evening to light hundreds of gas lamps by hand.
+  1. Every single evening, a lamplighter lit each street lamp completely by hand.  -> lamp_lit (from None, on lamp)
+  2. He carried a long pole through the cold dusk.  -> carry_pole (from None, on pole)
+  3. A lamplighter walked ten miles every night across the dark city.  -> host_walks (from None, on walked)
+  4. A loud newsboy shouted as a rushing crowd passed by.  -> news_boy (from None, on shouted); crowd (from as, on crowd)
+  5. He had to run quickly, but always tipped his cap to passersby.  -> host_runs (from None, on run); tip_cap (from but, on cap)
+  6. Would you walk ten miles every night to turn on today's streetlights?  -> host_street (from None, on streetlights)
+the topic did not survive the fact-check
