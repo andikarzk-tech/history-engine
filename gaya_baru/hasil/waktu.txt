@@ -1,0 +1,1 @@
+inti 4, render gambar 830 detik, semua 833 detik
