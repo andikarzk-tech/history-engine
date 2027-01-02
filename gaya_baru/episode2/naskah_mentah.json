@@ -1,22 +1,13 @@
 {
- "topic": "Victorian Lamplighters",
- "claim": "Victorian London gas street lamps were lit and extinguished by hand using long poles before clock timers were introduced.",
+ "topic": "Victorian lamplighters",
  "sources": [
-  "Museum of London",
-  "British Library History Collections",
-  "Science Museum Group"
- ],
- "caption": "How street lamps were lit in Victorian London! Would you do this job?",
- "hashtags": [
-  "history",
-  "victorian",
-  "london",
-  "historyfacts",
-  "streetlamps"
+  "London Museum, How gas lamps illuminated London",
+  "Centrica, Lighting up London for 200 years (2025)",
+  "Wikipedia, Lamplighter"
  ],
  "beats": [
   {
-   "line": "In old London, every single gas street lamp was lit by hand.",
+   "line": "In Victorian London, every gas street lamp was lit by hand.",
    "pictures": [
     {
      "show": "crowd",
@@ -31,7 +22,7 @@
    "pause": 0.2
   },
   {
-   "line": "Each dusk, a lamplighter carried a long pole with a flame.",
+   "line": "Each dusk, a lamplighter carried a pole with a burning wick.",
    "pictures": [
     {
      "show": "carry_pole",
@@ -51,7 +42,7 @@
    "pause": 0.2
   },
   {
-   "line": "At dawn, he came back and snuffed out the lamps again.",
+   "line": "At dawn, he came back and put the lamps out again.",
    "pictures": [
     {
      "show": "lamp_out",
@@ -61,7 +52,7 @@
    "pause": 0.2
   },
   {
-   "line": "Today, only five lamplighters walk the city for thirteen hundred lamps.",
+   "line": "Today, only five lamplighters look after thirteen hundred lamps.",
    "pictures": [
     {
      "show": "host_walks",
@@ -71,7 +62,7 @@
    "pause": 0.2
   },
   {
-   "line": "Clock timers switch them on and off as days race past.",
+   "line": "Clock timers now switch them on and off.",
    "pictures": [
     {
      "show": "days_pass",
@@ -85,11 +76,10 @@
    "pictures": [
     {
      "show": "host_street",
-     "on": "you",
-     "gesture": "shrug"
+     "on": "you"
     }
    ],
-   "pause": 0.2
+   "pause": 0.55
   }
  ]
 }

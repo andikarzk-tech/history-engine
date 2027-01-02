@@ -36,8 +36,11 @@ jobs:
           if [ ! -f rhubarb/rhubarb ]; then curl -sL -o rh.zip https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip; unzip -q rh.zip && mv Rhubarb-Lip-Sync-1.14.0-Linux rhubarb && rm rh.zip; fi
           chmod +x rhubarb/rhubarb
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q -r requirements.txt
+      - id: m      # "suara-saja" = pakai naskah yang sudah ada, tanpa memakai kuota Gemini
+        run: echo "isi=$(head -1 gaya_baru/minta/naskah.txt)" >> $GITHUB_OUTPUT
       - name: Tulis naskah dan pilih adegan
         env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GEMINI_MODEL: "${{ vars.GEMINI_MODEL }}", PYTHONUNBUFFERED: "1" }
+        if: ${{ !contains(steps.m.outputs.isi, 'suara-saja') }}
         run: cd gaya_baru && mkdir -p episode2 && set -o pipefail && python naskah.py episode2 episode2/topik_terpakai.json 2>&1 | tee episode2/catatan.txt
       - name: Suara
         run: MODELS_DIR=models python gaya_baru/suara.py gaya_baru/episode2/naskah.json gaya_baru/episode2

@@ -1,0 +1,94 @@
+{
+ "topic": "Victorian lamplighters",
+ "sources": [
+  "London Museum, How gas lamps illuminated London",
+  "Centrica, Lighting up London for 200 years (2025)",
+  "Wikipedia, Lamplighter"
+ ],
+ "beats": [
+  {
+   "line": "In Victorian London, every gas street lamp was lit by hand.",
+   "pictures": [
+    {
+     "show": "lamp_lit",
+     "from_word": 0,
+     "on_word": 6,
+     "gesture": "open"
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "line": "Each dusk, a lamplighter carried a pole with a burning wick.",
+   "pictures": [
+    {
+     "show": "carry_pole",
+     "from_word": 0,
+     "on_word": 6,
+     "gesture": "open"
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "line": "By the 1820s, London had around fifty thousand gas lamps total.",
+   "pictures": [
+    {
+     "show": "lamp_lit",
+     "from_word": 0,
+     "on_word": 9,
+     "gesture": "open"
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "line": "At dawn, he came back and put the lamps out again.",
+   "pictures": [
+    {
+     "show": "lamp_out",
+     "from_word": 0,
+     "on_word": 9,
+     "gesture": "open"
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "line": "Today, only five lamplighters look after thirteen hundred lamps.",
+   "pictures": [
+    {
+     "show": "host_walks",
+     "from_word": 0,
+     "on_word": 3,
+     "gesture": "open"
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "line": "Clock timers now switch them on and off.",
+   "pictures": [
+    {
+     "show": "host_strolls",
+     "from_word": 0,
+     "on_word": 3,
+     "gesture": "open"
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "line": "Would you like lighting thousands of lamps by hand every evening?",
+   "pictures": [
+    {
+     "show": "host_street",
+     "from_word": 0,
+     "on_word": 1,
+     "gesture": "you"
+    }
+   ],
+   "pause": 0.55
+  }
+ ]
+}

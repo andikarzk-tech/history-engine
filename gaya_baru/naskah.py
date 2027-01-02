@@ -9,15 +9,15 @@ def models():
     want = os.environ.get('GEMINI_MODEL', '').strip(); r = json.load(urllib.request.urlopen(urllib.request.Request(API + '?pageSize=1000', headers=HEAD), timeout=60)); names = [m['name'].split('/', 1)[1] for m in r.get('models', []) if 'generateContent' in m.get('supportedGenerationMethods', [])]; bad = ('preview', 'exp', 'image', 'tts', 'live', 'audio', 'embedding', 'thinking', 'learnlm', 'gemma')
     ver = lambda n: float((re.search(r'gemini-(\d+(?:\.\d+)?)', n) or [0, 0])[1]); fl = sorted((n for n in names if 'flash' in n and not any(b in n for b in bad)), key=lambda n: (ver(n), 'lite' not in n, n.endswith('latest')), reverse=True); pool = fl or [n for n in names if n.startswith('gemini')]
     return ([want] + [n for n in pool if n != want] if want in names else pool)[:6]
-MODELS = models()
+MODELS = models(); SPENT = set()            # a model whose free quota is used up is not asked again
 def ask(prompt, heat=.9):
     body = json.dumps(dict(contents=[dict(parts=[dict(text=prompt)])], generationConfig=dict(responseMimeType='application/json', temperature=heat))).encode()
-    for m in MODELS:
-        for n in range(3):
-            try: r = json.load(urllib.request.urlopen(urllib.request.Request(f'{API}/{m}:generateContent', body, HEAD), timeout=120)); d = json.loads(r['candidates'][0]['content']['parts'][0]['text']); CALLS.append(m); return d[0] if isinstance(d, list) else d
+    for m in [q for q in MODELS if q not in SPENT] or MODELS[-1:]:
+        for n in range(2):
+            try: r = json.load(urllib.request.urlopen(urllib.request.Request(f'{API}/{m}:generateContent', body, HEAD), timeout=75)); d = json.loads(r['candidates'][0]['content']['parts'][0]['text']); CALLS.append(m); return d[0] if isinstance(d, list) else d
             except urllib.error.HTTPError as e:
                 print('gemini', m, 'try', n, 'HTTP', e.code)
-                if e.code in (404, 400) or e.code == 429 and n >= 1: break
+                if e.code in (404, 400, 429): SPENT.add(m); break
                 time.sleep(12 * (n + 1))
             except Exception as e: print('gemini', m, 'try', n, type(e).__name__); time.sleep(6 * (n + 1))
     raise SystemExit('Gemini failed')
@@ -64,9 +64,10 @@ for go in range(3):
     if true_lines() is not None: break
 else: raise SystemExit('three topics failed the fact-check')
 if BASE: ep['topic'], ep['sources'] = BASE['topic'], BASE['sources']
-for turn in range(2):
+checked = [b['line'] for b in ep['beats']]
+for turn in range(1):                  # one question at most: what is left, the engine puts right without Gemini
     bad = pilih.check(ep['beats'])
-    if not bad: print('choices: nothing wrong'); break
+    if len(bad) < 3: break
     print(f'choices, round {turn + 1}:\n  - ' + '\n  - '.join(bad))
     new = ask(f"""This is a script with the picture for every line. The engine can draw ONLY these pictures:
 
@@ -82,8 +83,7 @@ Put right exactly these problems. Prefer another picture; change a line only whe
 Return JSON {{"beats": [{SHAPE}]}} with the same number of beats.""", .4)
     if isinstance(new.get('beats'), list) and len(new['beats']) == len(ep['beats']) and all(b.get('line') for b in new['beats']):
         if len(pilih.check(new['beats'])) < len(bad): ep['beats'] = new['beats']
-before = [b['line'] for b in ep['beats']] != [b['line'] for b in json.load(open(out + '/naskah_mentah.json'))['beats']]
-if before and true_lines(): print('  lines put right once more after the mending')
+if [b['line'] for b in ep['beats']] != checked and true_lines(): print('  lines put right once more after the mending')
 left = pilih.check(ep['beats']); print('left for the engine to mend:', len(left)); print('\n'.join('  - ' + q for q in left)) if left else None
 pilih.mend(ep['beats']); print('final:'); [print(f'  {i + 1}. {b["line"]}  ->', ' | '.join(f'{p["show"]} @{b["line"].split()[p["from_word"]]} *{b["line"].split()[p["on_word"]]}' for p in b['pictures'])) for i, b in enumerate(ep['beats'])]
 for b in ep['beats']: b['pause'] = min(.5, max(.1, float(b.get('pause') or .2)))

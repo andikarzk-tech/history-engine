@@ -60,11 +60,12 @@ def mend(beats):
             p, a, e = S[k]
             if e - a < 3 and len(S) > 1: (S.__setitem__(k - 1, (S[k - 1][0], S[k - 1][1], e)) if k else S.__setitem__(1, (S[1][0], a, S[1][2]))); S.pop(k); continue
             k += 1
+        if i == 0 and len(S) > 1 and secs(W) <= 5 and main.get(S[1][0].get('show'), 0) > main.get(S[0][0].get('show'), 0): S = [(S[1][0], 0, len(W))]      # the hook is the strange thing itself, at once
         for p, a, e in S:
             w = W[a:e]; s = p.get('show'); ok = s in AKSI and AKSI[s]['set'] in sets and s != last and used.get(s, 0) < 2 and (s in SPEAKS or score(s, w) > 0)
             if s in SPEAKS and i == 0 and a == 0: ok = False
             if not ok and i == len(beats) - 1 and W[-1][-1] == '?' and last not in SPEAKS: s, ok, p = TALK[sets[0]], True, dict(gesture='shrug')      # he asks the last question himself
-            if not ok: s = best(w) or best(w, 1) or (TALK[AKSI[s]['set']] if s in AKSI and AKSI[s]['set'] in sets else TALK[sets[0]]); p = dict(gesture='shrug' if '?' in b['line'] else 'open')
+            if not ok: s = best(w) or best(w, 2) or ('host_strolls' if sets[0] == 'street' and i < len(beats) - 1 else TALK[sets[0]]); p = dict(gesture='shrug' if '?' in b['line'] else 'open')
             if s == last: s = next((q for q in SPEAKS if AKSI[q]['set'] in sets and q != last), s)
             if secs(w) > AKSI[s]['longest'] + .8 and len(w) >= 8:      # too long on one picture: change at the comma, or in the middle
                 c = [q for q in range(3, len(w) - 2) if w[q - 1][-1] in ',;:.?!']; c = min(c, key=lambda q: abs(q - len(w) / 2)) if c else len(w) // 2; used[s] = used.get(s, 0) + 1; N.append((s, p, a, a + c)); last = s; w2 = w[c:]; s2 = best(w2) or (TALK[AKSI[s]['set']] if s not in SPEAKS else next((q for q in SPEAKS if AKSI[q]['set'] in sets and q != s), s)); used[s2] = used.get(s2, 0) + 1; N.append((s2, dict(gesture='open'), a + c, e)); last = s2; continue
@@ -73,8 +74,8 @@ def mend(beats):
         for j, (s, p, a, e) in enumerate(N):
             on = find(W, p.get('on'), a, e)
             if on < 0:
-                d = AKSI[s]; c = [q for q in range(a, e) if norm(W[q]) in d['names']] or [q for q in range(a, e) if norm(W[q]) in d['also']]; on = c[0] if c else max(range(a, e), key=lambda q: (len(norm(W[q])) > 3, q > a + 1, len(norm(W[q]))))
-            b['pictures'].append(dict(show=s, from_word=a, on_word=on, gesture=p.get('gesture') if p.get('gesture') in GEST else 'open'))
+                d = AKSI[s]; c = [q for q in range(a, e) if norm(W[q]) in d['event']] or [q for q in range(a, e) if norm(W[q]) in d['names']] or [q for q in range(a, e) if norm(W[q]) in d['also']]; on = c[0] if c else max(range(a, e), key=lambda q: (len(norm(W[q])) > 3, q > a + 1, len(norm(W[q]))))
+            b['pictures'].append(dict(show=s, from_word=a, on_word=on, gesture=p.get('gesture') if p.get('gesture') in GEST else 'you' if norm(W[on]) == 'you' else 'open'))
     return beats
 def plan(beats, segs, dur):
     """-> [{show, a, b, ev, gesture, set}] in seconds, without a gap. segs come from the voice, with a time for every word."""
