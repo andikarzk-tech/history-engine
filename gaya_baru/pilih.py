@@ -2,7 +2,10 @@
 A choice: beats = [{"line": ..., "pictures": [{"show": id, "from": word, "on": word, "gesture": ...}]}]"""
 import re, json
 from katalog import *
-norm = lambda w: re.sub(r"[^a-z0-9']", '', w.lower().replace('’', "'")).removesuffix("'s"); EST = .37        # seconds for a word, before there is a voice
+clean = lambda w: re.sub(r"[^a-z0-9']", '', w.lower().replace('’', "'")).removesuffix("'s")
+norm = lambda w: (lambda c: c[:-1] if len(c) > 3 and c[-1] == 's' and c[-2] != 's' else c)(clean(w))      # baskets = basket
+for d_ in AKSI.values(): [d_.__setitem__(k_, [norm(w_) for w_ in d_[k_]]) for k_ in ('names', 'also', 'event')]
+EST = .37        # seconds for a word, before there is a voice
 def find(W, word, lo=0, hi=None):
     """Where a word (or the first word of a phrase) stands in the line; -1 if it does not."""
     q = norm((word or '').split(' ')[0]) if word else ''
@@ -50,7 +53,7 @@ def mend(beats):
             if p.get('show') in AKSI: home[AKSI[p['show']]['set']] = home.get(AKSI[p['show']]['set'], 0) + 1
     if not home:
         for s in TALK: home[s] = sum(score(k, b['line'].split()) for b in beats for k in AKSI if AKSI[k]['set'] == s)
-    sets = sorted(home, key=home.get, reverse=True)[:2]; used = {}; last = None; every = [q for b in beats for q in b['line'].split()]; main = {k: score(k, every) for k in AKSI}      # what the whole episode is about breaks a tie
+    sets = sorted(home, key=home.get, reverse=True)[:2]; sets = [q for q in sets if q == sets[0] or home[q] >= .34 * home[sets[0]]]; used = {}; last = None; every = [q for b in beats for q in b['line'].split()]; main = {k: score(k, every) for k in AKSI}      # what the whole episode is about breaks a tie
     def best(w, strong=3, avoid=()):
         c = [k for k in AKSI if k not in SPEAKS and AKSI[k]['set'] in sets and k != last and used.get(k, 0) < 2 and k not in avoid and score(k, w) >= strong]; return max(c, key=lambda k: (score(k, w) - 2 * used.get(k, 0), AKSI[k]['set'] == sets[0], main[k])) if c else None
     for i, b in enumerate(beats):
@@ -65,8 +68,8 @@ def mend(beats):
             w = W[a:e]; s = p.get('show'); ok = s in AKSI and AKSI[s]['set'] in sets and s != last and used.get(s, 0) < 2 and (s in SPEAKS or score(s, w) > 0)
             if s in SPEAKS and i == 0 and a == 0: ok = False
             if not ok and i == len(beats) - 1 and W[-1][-1] == '?' and last not in SPEAKS: s, ok, p = TALK[sets[0]], True, dict(gesture='shrug')      # he asks the last question himself
-            if not ok: s = best(w) or best(w, 2) or ('host_strolls' if sets[0] == 'street' and i < len(beats) - 1 else TALK[sets[0]]); p = dict(gesture='shrug' if '?' in b['line'] else 'open')
-            if s == last: s = next((q for q in SPEAKS if AKSI[q]['set'] in sets and q != last), s)
+            if not ok: s = best(w) or best(w, 1 if i == 0 else 2) or (max((q for q in AKSI if q not in SPEAKS and AKSI[q]['set'] in sets), key=main.get) if i == 0 else WIDE[sets[0]] if last in SPEAKS and used.get(WIDE[sets[0]], 0) < 2 else 'host_strolls' if sets[0] == 'street' and i < len(beats) - 1 else TALK[sets[0]]); p = dict(gesture='shrug' if '?' in b['line'] else 'open')
+            if s == last: s = next((q for q in SPEAKS + (WIDE[sets[0]],) if AKSI[q]['set'] in sets and q != last), s)
             if secs(w) > AKSI[s]['longest'] + .8 and len(w) >= 8:      # too long on one picture: change at the comma, or in the middle
                 c = [q for q in range(3, len(w) - 2) if w[q - 1][-1] in ',;:.?!']; c = min(c, key=lambda q: abs(q - len(w) / 2)) if c else len(w) // 2; used[s] = used.get(s, 0) + 1; N.append((s, p, a, a + c)); last = s; w2 = w[c:]; s2 = best(w2) or (TALK[AKSI[s]['set']] if s not in SPEAKS else next((q for q in SPEAKS if AKSI[q]['set'] in sets and q != s), s)); used[s2] = used.get(s2, 0) + 1; N.append((s2, dict(gesture='open'), a + c, e)); last = s2; continue
             used[s] = used.get(s, 0) + 1; N.append((s, p, a, e)); last = s

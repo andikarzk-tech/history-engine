@@ -63,7 +63,8 @@ jobs:
         working-directory: gaya_baru
         run: |
           gcc -O3 -march=native -ffast-math -fno-finite-math-only -shared -fPIC -o libtoon.so toon.c -lm
-          export EPISODE=episode2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; n=$(nproc); mkdir -p out; t0=$(date +%s); python putar.py rencana | tee out/rencana.txt
+          n=$(nproc); export EPISODE=episode2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1;      # nproc dulu: ia ikut OMP_NUM_THREADS
+          mkdir -p out; t0=$(date +%s); python putar.py rencana | tee out/rencana.txt
           pids=(); for k in $(seq 0 $((n-1))); do python putar.py part $k $n out/p$k.mp4 & pids+=($!); done; for p in "${pids[@]}"; do wait $p; done
           t1=$(date +%s); python bunyi.py out/mix.wav
           for k in $(seq 0 $((n-1))); do echo "file p$k.mp4"; done > out/p.txt
