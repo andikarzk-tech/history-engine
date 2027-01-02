@@ -39,6 +39,7 @@ def scene(p):
     if s == 'tap_window': [put(p['a'] + ev + 2.1 * j + .35 * i, blip(2600, 2350, .09, 55)[:int(.06 * SR)] + .5 * burst(.06, 130), .20) for j in range(-1, 4) for i in range(3) if 0 <= ev + 2.1 * j + .35 * i < d]
     if s == 'sleeper_wakes': [put(p['a'] + ev + o, blip(2600, 2350, .06, 55), .14) for o in (-1.2, -.85, -.5) if ev + o > 0]; put(at - .08, burst(.28, 16, 3), .09)
     if s == 'lamp_lit': put(at - .04, burst(.5, 8, 9), .22); noise(p, 400, 1600, .022, lambda x: e5((x - ev) / .5))
+    if s == 'lamp_out': put(at - .03, burst(.2, 22, 14), .14)
     if s == 'news_boy': every(p, 1 / 1.8, lambda t: put(t, band(2500, 9000, int(.14 * SR)) * np.hanning(int(.14 * SR)), .045), ev % .55)
     if s == 'flower_girl': put(at - .3, band(1500, 6000, int(.3 * SR)) * np.hanning(int(.3 * SR)), .04)
 for p in E.PLAN: scene(p)

@@ -29,6 +29,7 @@ AKSI = dict(
     sleeper_wakes=_('street', 'Behind an upstairs window a candle is lit and a sleeper in a nightcap yawns', 'the candle lights up', 'wake woke waking awake sleep slept asleep sleeper candle candles bed yawned bedroom', 'night up window', 5),
     tip_cap=_('street', 'The host, holding his long pole, touches his cap in greeting', 'he touches the cap', 'thanks thank paid pay pennies penny goodbye greeted cap', 'job morning polite done', 4),
     lamp_lit=_('street', 'The host lights a gas street lamp with a long pole that has a flame at its tip', 'the lamp lights up', 'lamp lamps lamplighter lamplighters gas gaslight gaslights gaslit glow', 'light lights lit dark darkness pole flame', 5),
+    lamp_out=_('street', 'The host reaches up with his pole and puts a gas street lamp out', 'the lamp goes dark', 'extinguished extinguish extinguishing snuffed', 'out lamp lamps lamplighter dawn morning dark gas', 4.5),
     news_boy=_('street', 'A newspaper boy waves a paper and shouts', 'he waves the paper and shouts', 'newspaper newspapers paper papers news newsboy newsboys shout shouted shouting', 'boy boys child children sold sell selling'),
     flower_girl=_('street', 'A flower girl with a basket holds out a small bunch of flowers', 'she holds out the flowers', 'flower flowers violets bunch roses', 'girl girls child children sold sell selling basket'))
 TALK = dict(wash='host_wash', kitchen='host_kitchen', street='host_street'); SPEAKS = ('host_wash', 'host_kitchen', 'host_street', 'host_strolls')
