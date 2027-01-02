@@ -14,7 +14,7 @@ def noise(p, lo, hi, amp, f=lambda x: 1.0):
 def every(p, d, fn, t0=0.0, jit=0.0):
     t = p['a'] + t0
     while t < p['b'] - .03: fn(t + rng.uniform(-jit, jit)) if t >= p['a'] else None; t += d
-step = lambda t: put(t, burst(.07, 60, 10) + .5 * np.pad(blip(150, 90, .06, 50), (0, int(.07 * SR) - int(.06 * SR))), .15)
+step = lambda t: put(t, burst(.07, 60, 10) + .5 * np.pad(blip(150, 90, .06, 50), (0, int(.07 * SR) - int(.06 * SR))), .26)
 crackle = lambda p, a=.08, q=.06, t0=0: [put(t, burst(.02, 220), rng.uniform(.3, 1.2) * a) for t in np.arange(p['a'] + t0, p['b'], .01) if rng.random() < q]
 def scene(p):
     s, ev, d = p['show'], p['ev'], p['b'] - p['a']; at = p['a'] + ev
@@ -38,11 +38,11 @@ def scene(p):
     if s in ('host_street', 'news_boy', 'flower_girl'): every(p, .58, lambda t: put(t, burst(.05, 80, 12), .035), .2); every(p, .61, lambda t: put(t, burst(.05, 80, 12), .025), .45)
     if s == 'tap_window': [put(p['a'] + ev + 2.1 * j + .35 * i, blip(2600, 2350, .09, 55)[:int(.06 * SR)] + .5 * burst(.06, 130), .20) for j in range(-1, 4) for i in range(3) if 0 <= ev + 2.1 * j + .35 * i < d]
     if s == 'sleeper_wakes': [put(p['a'] + ev + o, blip(2600, 2350, .06, 55), .14) for o in (-1.2, -.85, -.5) if ev + o > 0]; put(at - .08, burst(.28, 16, 3), .09)
-    if s == 'lamp_lit': put(at - .04, burst(.5, 8, 9), .22); noise(p, 400, 1600, .022, lambda x: e5((x - ev) / .5))
+    if s == 'lamp_lit': put(at - .04, burst(.5, 8, 9), .38); noise(p, 400, 1600, .04, lambda x: e5((x - ev) / .5))
     if s == 'lamp_out': put(at - .03, burst(.2, 22, 14), .14)
     if s == 'news_boy': every(p, 1 / 1.8, lambda t: put(t, band(2500, 9000, int(.14 * SR)) * np.hanning(int(.14 * SR)), .045), ev % .55)
     if s == 'flower_girl': put(at - .3, band(1500, 6000, int(.3 * SR)) * np.hanning(int(.3 * SR)), .04)
-for p in E.PLAN: scene(p)
+for p in E.PLAN: scene(p); p['set'] == 'street' and noise(p, 110, 520, .030, lambda x: 1 + .3 * math.sin((x + p['a']) * 1.3))
 def music():
     m = np.zeros(N); beat = 60 / 92; P = [[57, 60, 64, 69], [53, 57, 60, 65], [48, 52, 55, 64], [55, 59, 62, 67]]; t0 = 0; k = 0
     while t0 < E.DUR:

@@ -12,7 +12,7 @@
     {
      "show": "lamp_lit",
      "from_word": 0,
-     "on_word": 6,
+     "on_word": 8,
      "gesture": "open"
     }
    ],

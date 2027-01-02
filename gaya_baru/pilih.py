@@ -72,7 +72,7 @@ def mend(beats):
             used[s] = used.get(s, 0) + 1; N.append((s, p, a, e)); last = s
         b['pictures'] = []
         for j, (s, p, a, e) in enumerate(N):
-            on = find(W, p.get('on'), a, e)
+            on = find(W, p.get('on'), a, e); v = [q for q in range(a, e) if norm(W[q]) in AKSI[s]['event']]; on = v[0] if v and on not in v else on      # 'lit' is the moment, not 'lamp'
             if on < 0:
                 d = AKSI[s]; c = [q for q in range(a, e) if norm(W[q]) in d['event']] or [q for q in range(a, e) if norm(W[q]) in d['names']] or [q for q in range(a, e) if norm(W[q]) in d['also']]; on = c[0] if c else max(range(a, e), key=lambda q: (len(norm(W[q])) > 3, q > a + 1, len(norm(W[q]))))
             b['pictures'].append(dict(show=s, from_word=a, on_word=on, gesture=p.get('gesture') if p.get('gesture') in GEST else 'you' if norm(W[on]) == 'you' else 'open'))
@@ -90,5 +90,5 @@ def plan(beats, segs, dur):
         k += 1
     seen = {}
     for p in L: p['rep'] = seen.get(p['show'], 0); seen[p['show']] = p['rep'] + 1
-    for p in L: p['ev'] = min(max(.30, p['hit'] + .06 - p['a']), max(.30, p['b'] - p['a'] - .25)); p['set'] = AKSI[p['show']]['set']
+    for p in L: p['ev'] = min(max(.30, p['hit'] + .06 - p['a']), max(.30, p['b'] - p['a'] - .25)); p['ev'] = p['ev'] if norm(p['word']) in AKSI[p['show']]['event'] or p['show'] in SPEAKS else min(p['ev'], 3.2); p['set'] = AKSI[p['show']]['set']
     return L
