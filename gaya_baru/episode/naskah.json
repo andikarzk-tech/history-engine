@@ -1,0 +1,12 @@
+{"topic": "Victorian wash day",
+ "claim": "On a Victorian wash day, usually Monday, clothes were boiled, worked by hand with a wooden dolly with four or five legs, put through a mangle and, in bad weather, dried indoors for two or three days.",
+ "sources": ["The Dock Museum, Washday Blues loans box, teachers' notes", "Museum of Cambridge, Victorian wash day", "My Learning, Washday Monday", "Amgueddfa Cymru Museum Wales, washing dolly 56.486.4"],
+ "beats": [
+  {"line": "This Victorian washing machine has five legs.", "pause": 0.12},
+  {"line": "And the motor... is you.", "pause": 0.30},
+  {"line": "Every Monday, you lit a fire under a big pot, and boiled the whites.", "pause": 0.22},
+  {"line": "Then you twisted this wooden dolly through the wet clothes, again and again.", "pause": 0.24},
+  {"line": "Next, the mangle. Turn the handle, and two rollers squeeze out the water.", "pause": 0.24},
+  {"line": "If it rained, everything dried indoors, over your head, for two or three days.", "pause": 0.28},
+  {"line": "And next Monday? You did it all again.", "pause": 0.26},
+  {"line": "So, how long does your laundry take?", "pause": 0.55}]}
