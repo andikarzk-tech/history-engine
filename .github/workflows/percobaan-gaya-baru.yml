@@ -1,33 +1,73 @@
 name: percobaan-gaya-baru
-# Episode percobaan gaya baru. Tanpa kunci rahasia dan tanpa langkah unggah ke YouTube, TikTok, atau Telegram:
-# hasilnya hanya disimpan sebagai berkas di cabang percobaan ini. Suaranya sudah ada di gaya_baru/hasil (dibuat oleh suara.py).
+# Episode percobaan gaya baru, dari naskah sampai video. TIDAK ada langkah unggah ke YouTube, TikTok, atau Telegram, dan kunci untuk itu tidak dipakai.
+# Satu-satunya kunci yang dipakai adalah GEMINI_API_KEY (gratis), untuk menulis naskah. Hasilnya hanya disimpan di cabang percobaan ini.
+# minta/naskah.txt berubah -> tulis naskah, pilih adegan, buat suara.   minta/render.txt berubah -> render video dari naskah itu.
 on:
   push:
     branches: ["percobaan/**"]
+    paths: ["gaya_baru/minta/**"]
 permissions:
   contents: write      # hanya untuk menyimpan hasil ke cabang percobaan ini
 jobs:
-  gambar:
+  cek:
+    runs-on: ubuntu-latest
+    outputs: { naskah: "${{ steps.c.outputs.naskah }}", render: "${{ steps.c.outputs.render }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: c
+        run: for f in naskah render; do git diff --quiet HEAD~1 HEAD -- gaya_baru/minta/$f.txt && echo "$f=0" >> $GITHUB_OUTPUT || echo "$f=1" >> $GITHUB_OUTPUT; done
+  naskah:
+    needs: cek
+    if: needs.cek.outputs.naskah == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache/restore@v4
+        with: { path: models, key: models-kokoro-v1-rhubarb-1.14 }
+      - name: Model suara (kalau belum ada di cache)
+        run: |
+          mkdir -p models && cd models
+          [ -f kokoro-v1.0.onnx ] || curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          [ -f voices-v1.0.bin ] || curl -sL -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          if [ ! -f rhubarb/rhubarb ]; then curl -sL -o rh.zip https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip; unzip -q rh.zip && mv Rhubarb-Lip-Sync-1.14.0-Linux rhubarb && rm rh.zip; fi
+          chmod +x rhubarb/rhubarb
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q -r requirements.txt
+      - name: Tulis naskah dan pilih adegan
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GEMINI_MODEL: "${{ vars.GEMINI_MODEL }}", PYTHONUNBUFFERED: "1" }
+        run: cd gaya_baru && mkdir -p episode2 && set -o pipefail && python naskah.py episode2 episode2/topik_terpakai.json 2>&1 | tee episode2/catatan.txt
+      - name: Suara
+        run: MODELS_DIR=models python gaya_baru/suara.py gaya_baru/episode2/naskah.json gaya_baru/episode2
+      - name: Simpan
+        if: always()
+        run: |
+          git config user.name "history-bot" && git config user.email "bot@users.noreply.github.com"
+          git add gaya_baru/episode2 && git commit -qm "hasil percobaan: naskah" && git pull -q --rebase && git push -q origin HEAD:${{ github.ref_name }} || echo "tidak ada yang disimpan"
+  render:
+    needs: cek
+    if: needs.cek.outputs.render == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg gcc libcairo2 fonts-dejavu-core
-      - run: pip install -q numpy cairocffi
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg gcc libcairo2 fonts-dejavu-core && pip install -q numpy cairocffi
       - name: Render
         working-directory: gaya_baru
         run: |
           gcc -O3 -march=native -ffast-math -fno-finite-math-only -shared -fPIC -o libtoon.so toon.c -lm
-          n=$(nproc); export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; mkdir -p out; t0=$(date +%s)
-          pids=(); for k in $(seq 0 $((n-1))); do python episode.py part $k $n out/p$k.mp4 & pids+=($!); done; for p in "${pids[@]}"; do wait $p; done
-          t1=$(date +%s); python audio.py out/mix.wav
+          export EPISODE=episode2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; n=$(nproc); mkdir -p out; t0=$(date +%s); python putar.py rencana | tee out/rencana.txt
+          pids=(); for k in $(seq 0 $((n-1))); do python putar.py part $k $n out/p$k.mp4 & pids+=($!); done; for p in "${pids[@]}"; do wait $p; done
+          t1=$(date +%s); python bunyi.py out/mix.wav
           for k in $(seq 0 $((n-1))); do echo "file p$k.mp4"; done > out/p.txt
           ffmpeg -y -loglevel error -f concat -i out/p.txt -i out/mix.wav -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart out/episode.mp4
           echo "inti $n, render gambar $((t1-t0)) detik, semua $(( $(date +%s)-t0 )) detik" | tee out/waktu.txt
       - name: Simpan hasil ke cabang ini
         run: |
-          cp gaya_baru/out/episode.mp4 gaya_baru/out/waktu.txt gaya_baru/hasil/
+          cp gaya_baru/out/episode.mp4 gaya_baru/out/waktu.txt gaya_baru/out/rencana.txt gaya_baru/episode2/
           git config user.name "history-bot" && git config user.email "bot@users.noreply.github.com"
-          git add gaya_baru/hasil && git commit -qm "hasil percobaan: episode" && git push -q origin HEAD:${{ github.ref_name }}
+          git add gaya_baru/episode2 && git commit -qm "hasil percobaan: episode" && git pull -q --rebase && git push -q origin HEAD:${{ github.ref_name }}

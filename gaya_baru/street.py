@@ -91,6 +91,7 @@ def smats(s):
     q = lambda name, t, sc=1.0, lit=.55, g=-1, line=.9, col=(1, 1, 1), amt=1: s.mat(name, col, None, t, amt, sc, lit=lit, gloss=g, line=line)
     d = {f'h{n}': q(f'h{n}', f'house{n}', lit=.30) for n in range(6)}; d.update({f'f{n}': q(f'f{n}', f'far{n}', lit=.2, line=.5) for n in range(3)}); N_ = lambda h, k=1: tuple(a * b * k for a, b in zip(hx(h), NIGHT))
     d.update(side=q('side', 'side', 1 / 860, lit=.5), cob=q('cob', 'cobble', 1 / 640, lit=.8, col=(1, 1, 1)), pave=q('pave', 'pave', 1, lit=.75), stone=q('stone', 'stone', 1 / 200, col=N_('#d2c4a3', 1.06), lit=.8), slate=q('slate', 'slate', 1 / 520, lit=.7), iron=q('iron', 'stone', 1 / 200, col=hx('#333a41'), g=.25, lit=.9), flame=q('flame', None, col=(1, .95, .68), lit=0, line=.6), glass=q('glass', None, col=(1, .80, .42), lit=0, line=.9), barrel=q('barrel', 'staves', 1 / 240, g=.06, lit=.9), hoop=q('hoop', 'stone', 1 / 200, col=hx('#5f656b'), g=.3, lit=.9), fur=q('fur', 'wool', 1 / 120, col=hx('#40383c'), g=.1, lit=.9), bib=q('bib', None, col=hx('#eee8dd'), g=.05, lit=.8), eyey=q('eyey', None, col=hx('#e9cb4b'), lit=0, line=.5), wood=q('wood', 'wood', 1 / 200, col=N_('#8a5630', 1.1), lit=.9)); return d
+LAMP = lambda sd, j: 1.0                # how bright each street lamp burns
 DARK = -1                              # number of the north house whose upper window is played separately
 def front_house(s, m, x0, n, sd, zw, iid):
     """sd = +1: north side, looking at +z; -1: south side, looking at -z."""
@@ -104,6 +105,7 @@ def front_house(s, m, x0, n, sd, zw, iid):
         W = np.array([[(x_, yt + 1.5 * M * v, zw + sd * ((8 - 2.28 * M * v) * (1 - w) + (-4.6 * M + 2.3 * M * v) * w)) for w in np.linspace(0, 1, 9)] for v in np.linspace(0, .995, 9)]); s.grid(W, m['side'], iid + 14, flip=fl != (sd < 0), U=np.stack([W[..., 2], -W[..., 1]], -1))
     c_ = px(HW - 250); za, zb = sorted((z(-250), z(-480))); box(s, (c_ - 210, yt + 150, za), (c_ + 210, yt + 2.2 * M, zb), m['side'], iid + 10); box(s, (c_ - 235, yt + 2.05 * M, za - 24), (c_ + 235, yt + 2.13 * M, zb + 24), m['stone'], iid + 13); [s.tube([(c_ + o, yt + 2.2 * M, z(-365)), (c_ + o, yt + 2.2 * M + 150, z(-365))], [44, 36], m['stone'], iid + 11, n=12, rn=3) for o in (-130, 0, 130)]
 LK, BK, CK = 3.4 * M / 735, .80 * M / 133, .33 * M / 88
+def lamp_m(s, m, l): l = round(l * 8) / 8; return m if l >= 1 else dict(m, glass=s.mat(f'glass_{l}', tuple(a * (1 - l) + b * l for a, b in zip((.34, .37, .50), (1, .80, .42))), None, None, 1, 1, lit=.5 * (1 - l), line=.9))
 def lamp3(s, m, x, z, iid): s.push(np.eye(3) * LK, (x, KH, z)); _lamp(s, m, 0, 0, iid); s.pop()                  # 3.4 m to the top of the lantern
 def _lamp(s, m, x, z, iid, KH=0):
     t = lambda a, b, r0, r1=None, k=1: s.tube([(x, a, z), (x, b, z)], [r0, r1 or r0], m['iron'], iid + k, n=12, rn=3)
@@ -135,7 +137,7 @@ def street(s, x0, x1, t=0, south=True, far=0):
             x += w; i += 1
         for j in range(math.floor((x0 - 900) / LAMPX), math.ceil(x1 / LAMPX) + 1):
             lx = LX0 + j * LAMPX + (0 if sd > 0 else LAMPX / 2)
-            if x0 - 200 < lx < x1 + 200: lamp3(s, m, lx, zk - sd * 130, G + 500 + (j % 8) * 16 + (8 * 16 if sd < 0 else 0))
+            if x0 - 200 < lx < x1 + 200: lamp3(s, lamp_m(s, m, LAMP(sd, j)), lx, zk - sd * 130, G + 500 + (j % 8) * 16 + (8 * 16 if sd < 0 else 0))
         for j in range(math.floor((x0 - 900) / PROPX), math.ceil(x1 / PROPX) + 1):
             bx = PX0 + j * PROPX + (0 if sd > 0 else PROPX / 2)
             if x0 - 200 < bx < x1 + 200: (barrel3 if j % 2 == 0 else lambda *a: cat3(*a[:4], .4 if sd > 0 else 2.7, a[4], t))(s, m, bx, zw + sd * 150, G + 800 + (j % 8) * 10 + (80 if sd < 0 else 0))
@@ -145,9 +147,9 @@ def lamp_glow(I, cam, x0, x1, south=True, depth=None):
     for sd, zw in ((1, ZN), (-1, ZS)):
         if sd < 0 and not south: continue
         for j in range(math.floor((x0 - 900) / LAMPX), math.ceil(x1 / LAMPX) + 1):
-            p = V(LX0 + j * LAMPX + (0 if sd > 0 else LAMPX / 2), KH + 636 * LK, zw + sd * (KERB - 130)) - eye; z = p @ fw
-            if z < 60: continue
+            p = V(LX0 + j * LAMPX + (0 if sd > 0 else LAMPX / 2), KH + 636 * LK, zw + sd * (KERB - 130)) - eye; z = p @ fw; lv = LAMP(sd, j)
+            if z < 60 or lv <= 0: continue
             cx, cy = Wd / 2 + fl * Wd * (p @ r) / z, Hd / 2 - fl * Wd * (p @ u) / z; R = 620 * fl * Wd / z; a0, a1, b0, b1 = int(max(0, cx - R)), int(min(Wd, cx + R)), int(max(0, cy - R)), int(min(Hd, cy + R))
             if a0 >= a1 or b0 >= b1: continue
-            yy, xx = np.ogrid[b0:b1, a0:a1]; d = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / R; g = (.50 * np.clip(1 - d, 0, 1) ** 2.2 + .45 * np.clip(1 - d * 3.2, 0, 1) ** 1.5) * math.exp(-z / 16000); g = g if depth is None else g * np.where(depth[b0:b1, a0:a1] < z - 90, .22, 1); q = np.array([1, .70, .34], np.float32) * g[..., None].astype(np.float32); I[b0:b1, a0:a1] = 1 - (1 - I[b0:b1, a0:a1]) * (1 - q)
+            yy, xx = np.ogrid[b0:b1, a0:a1]; d = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / R; g = (.50 * np.clip(1 - d, 0, 1) ** 2.2 + .45 * np.clip(1 - d * 3.2, 0, 1) ** 1.5) * math.exp(-z / 16000) * lv; g = g if depth is None else g * np.where(depth[b0:b1, a0:a1] < z - 90, .22, 1); q = np.array([1, .70, .34], np.float32) * g[..., None].astype(np.float32); I[b0:b1, a0:a1] = 1 - (1 - I[b0:b1, a0:a1]) * (1 - q)
     return I

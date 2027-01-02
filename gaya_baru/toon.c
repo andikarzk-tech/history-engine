@@ -5,7 +5,7 @@
 #include <float.h>
 typedef struct { float r,g,b, tr,tg,tb, tex_amt, tex_scale, lit, line, crease, gloss; int tex, tex2; } Mat;   // colour, colour when seen from behind, texture strength/scale, light amount, line width factor, crease limit
 typedef struct { int w,h,n; int off[12]; int lw[12], lh[12], levels; unsigned char *px; } Tex;                           // rgba float mip chain
-static Tex TX[32];
+static Tex TX[256];
 int set_tex(int k,int w,int h,const float*src){ Tex*t=&TX[k]; free(t->px); int tot=0,a=w,b=h,l=0; while(l<11){t->off[l]=tot;t->lw[l]=a;t->lh[l]=b;tot+=a*b*4;l++; if(a==1&&b==1)break; a=a>1?a/2:1;b=b>1?b/2:1;}
   t->levels=l;t->w=w;t->h=h;t->px=malloc(tot);for(size_t i=0;i<(size_t)w*h*4;i++){float q=src[i]*255.f+.5f;t->px[i]=q<0?0:q>255?255:(unsigned char)q;}
   for(int i=1;i<l;i++)for(int y=0;y<t->lh[i];y++)for(int x=0;x<t->lw[i];x++)for(int c=0;c<4;c++){int W=t->lw[i-1],H=t->lh[i-1];const unsigned char*s=t->px+t->off[i-1];int x0=2*x<W?2*x:W-1,x1=2*x+1<W?2*x+1:W-1,y0=2*y<H?2*y:H-1,y1=2*y+1<H?2*y+1:H-1;
