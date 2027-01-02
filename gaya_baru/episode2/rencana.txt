@@ -1,0 +1,7 @@
+ 0.00- 4.09  lamp_lit       ev 3.20 'lit'   | In Victorian London, every gas street lamp was lit by hand.
+ 4.09- 7.68  carry_pole     ev 2.23 'pole'   | Each dusk, a lamplighter carried a pole with a burning wick.
+ 7.68-13.66  lamp_lit       ev 3.20 'lamps'   | By the 1820s, London had around fifty thousand gas lamps total.
+13.66-16.54  lamp_out       ev 2.33 'out'   | At dawn, he came back and put the lamps out again.
+16.54-20.59  host_walks     ev 1.44 'lamplighters'   | Today, only five lamplighters look after thirteen hundred lamps.
+20.59-22.92  host_strolls   ev 1.12 'switch' open  | Clock timers now switch them on and off.
+22.92-27.23  host_street    ev 0.42 'you' you  | Would you like lighting thousands of lamps by hand every evening?
